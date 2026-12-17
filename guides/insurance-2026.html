@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 4대보험료와 월 실수령액 계산법 | 새싹랩</title>
+<meta name="description" content="2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%, 고용보험 0.9%)과 근로소득공제·세액공제를 반영해 연봉에서 월 실수령액이 어떻게 정해지는지 계산 순서와 예시로 설명합니다.">
+<meta name="keywords" content="2026 4대보험료율, 실수령액 계산법, 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 근로소득공제, 근로소득세액공제, 지방소득세, 월급 세금">
+<meta name="author" content="새싹랩 (새싹 컴퍼니)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d2036">
+<link rel="canonical" href="https://bbaco0623-netizen.github.io/guides/insurance-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="새싹랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026년 4대보험료와 월 실수령액 계산법">
+<meta property="og:description" content="연봉 3,600만원이 통장에 259만원으로 들어오는 이유를 요율표와 계산 순서로 따라갑니다.">
+<meta property="og:url" content="https://bbaco0623-netizen.github.io/guides/insurance-2026.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026년 4대보험료와 월 실수령액 계산법">
+<meta name="twitter:description" content="요율표, 국민연금 상한, 소득세 계산 순서, 급여별 예시.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d2036'/%3E%3Cpath d='M32 50V26' stroke='%2377d3a9' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c-9 0-14-5-14-12 9 0 14 5 14 12z' fill='%233cc29a'/%3E%3Cpath d='M32 34c9 0 14-5 14-12-9 0-14 5-14 12z' fill='%23ffc247'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2026년 4대보험료와 월 실수령액 계산법",
+      "description": "2026년 요율을 기준으로 연봉에서 4대보험료와 소득세를 뺀 월 실수령액이 어떻게 정해지는지 계산 순서와 예시로 설명합니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Organization", "name": "새싹랩" },
+      "publisher": { "@type": "Organization", "name": "새싹랩" },
+      "mainEntityOfPage": "https://bbaco0623-netizen.github.io/guides/insurance-2026.html",
+      "about": ["4대보험", "근로소득세", "실수령액"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "새싹랩", "item": "https://bbaco0623-netizen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://bbaco0623-netizen.github.io/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "2026년 4대보험료와 월 실수령액 계산법", "item": "https://bbaco0623-netizen.github.io/guides/insurance-2026.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "4대보험료는 연봉 기준으로 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 국민연금·건강보험·고용보험은 연봉이 아니라 매달 지급되는 보수월액을 기준으로 계산합니다. 보수월액은 과세 대상 급여에서 비과세 항목을 뺀 금액이고, 국민연금은 여기에 기준소득월액 상한 659만원과 하한 41만원을 적용합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "월급이 같아도 4대보험료가 다를 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 국민연금은 실제 월급이 아니라 1년에 한 번 결정되는 기준소득월액으로 부과되기 때문에 매달 월급의 4.75%와 정확히 일치하지 않을 수 있습니다. 상여금 지급 시기, 비과세 항목, 입사·퇴사 시점에 따라서도 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금 요율은 앞으로도 4.75%인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 2025년 국민연금법 개정으로 2026년 9.5%(근로자 4.75%)에서 시작해 2033년 13%(근로자 6.5%)까지 매년 0.5%포인트씩 오릅니다. 같은 연봉이라도 해가 지날수록 국민연금 공제액이 늘어납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지방소득세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지방소득세는 결정된 소득세의 10%입니다. 소득세를 먼저 계산한 뒤 그 10%를 별도로 더하기 때문에, 급여명세서에서 소득세와 지방소득세가 두 줄로 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산기 결과와 급여명세서 금액이 다르면 어느 쪽이 맞나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "급여명세서가 맞습니다. 계산기는 본인 1인 부양, 비과세 없음 같은 단순한 가정으로 계산한 참고값이고, 실제로는 회사의 상여 지급 방식, 부양가족 수, 비과세 급여, 국민연금 기준소득월액 결정 시점이 모두 반영됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">🌱</span>
+      <span class="txt">새싹랩<small>SEED LAB · FREE TOOLS</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="/#calculators">계산기</a>
+      <a href="/guides/" class="is-here">가이드</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap narrow">
+    <article class="article">
+
+      <header class="article-head">
+        <div class="kicker">가이드 01 · 급여와 4대보험</div>
+        <h1>2026년 4대보험료와 월 실수령액 계산법</h1>
+        <div class="meta">새싹랩 편집 · 2026년 12월 17일 · 읽는 시간 약 8분</div>
+        <p class="lede">연봉 3,600만원인 사람의 통장에 매달 300만원이 아니라 259만원가량이 들어옵니다. 빠져나간 41만원이 무엇인지, 어떤 순서로 계산되는지를 처음부터 따라가 봅니다.</p>
+      </header>
+
+      <nav class="toc" aria-label="목차">
+        <b>목차</b>
+        <ol>
+          <li><a href="#gap">연봉과 통장 입금액이 다른 이유</a></li>
+          <li><a href="#insurance">4대보험료: 무엇을 얼마씩 떼는가</a></li>
+          <li><a href="#pension">국민연금의 상한과 하한</a></li>
+          <li><a href="#income-tax">소득세: 총급여에서 결정세액까지</a></li>
+          <li><a href="#example">월 300만원 예시로 끝까지 계산하기</a></li>
+          <li><a href="#mistakes">자주 틀리는 계산 5가지</a></li>
+          <li><a href="#check">내 명세서로 확인하는 순서</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="gap">1. 연봉과 통장 입금액이 다른 이유</h2>
+      <p>근로계약서에 적힌 연봉은 <b>회사가 지급하기로 한 총액</b>입니다. 여기서 두 종류의 돈이 빠집니다.</p>
+      <ul>
+        <li><b>4대보험료</b> — 국민연금, 건강보험(장기요양 포함), 고용보험, 산재보험. 이 가운데 산재보험은 회사가 전액 부담하므로 급여에서 빠지지 않습니다. 근로자 부담분은 나머지 세 가지입니다.</li>
+        <li><b>소득세와 지방소득세</b> — 회사가 매달 원천징수합니다. 1년 동안 낸 세금은 다음 해 2월 연말정산에서 실제 세액과 비교해 돌려받거나 더 냅니다.</li>
+      </ul>
+      <p>중요한 점은 <b>둘의 계산 기준이 서로 다르다</b>는 것입니다. 4대보험료는 그 달의 보수월액을 기준으로 하고, 소득세는 1년치 총급여를 기준으로 계산해 12로 나눕니다. 그래서 “월급의 몇 %가 빠진다”는 식의 단순한 비율로는 정확히 맞지 않습니다.</p>
+
+      <h2 id="insurance">2. 4대보험료: 무엇을 얼마씩 떼는가</h2>
+      <p>2026년 기준 요율은 아래와 같습니다. 근로자와 사업주가 절반씩 부담하는 구조이므로, 근로자 몸에서 빠지는 금액은 전체 요율의 절반입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>2026년 4대보험료율과 부담 비율 (출처: 4대사회보험 정보연계센터, 국민건강보험공단)</caption>
+          <thead>
+            <tr><th scope="col">보험</th><th scope="col">전체 요율</th><th scope="col">근로자</th><th scope="col">사업주</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td>9.5%</td><td>4.75%</td><td>4.75%</td></tr>
+            <tr><td>건강보험</td><td>7.19%</td><td>3.595%</td><td>3.595%</td></tr>
+            <tr><td>장기요양보험</td><td>0.9448%</td><td>건강보험료의 13.14%</td><td>건강보험료의 13.14%</td></tr>
+            <tr><td>고용보험(실업급여)</td><td>1.8%</td><td>0.9%</td><td>0.9% + 고용안정·직업능력개발</td></tr>
+            <tr><td>산재보험</td><td>업종별</td><td>없음</td><td>전액</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>여기서 자주 생기는 오해가 <b>장기요양보험료</b>입니다. 이 보험은 월급의 0.9448%를 따로 떼는 것이 아니라, <b>건강보험료에 13.14%를 곱해서</b> 계산합니다. 즉 건강보험료가 10만원이면 장기요양보험료는 1만 3,140원입니다. 요율이 두 개(0.9448%, 13.14%)로 보이는 이유가 이것입니다.</p>
+      <div class="callout">
+        <p><b>기준이 되는 금액은 ‘보수월액’입니다.</b> 보수월액은 과세 대상 급여에서 비과세 항목(식대, 차량유지비 등 법령·회사 규정에 따른 비과세 급여)을 뺀 금액입니다. 연봉을 12로 나눈 값과 비슷하지만, 상여금이 몰려 지급되는 달에는 실제 공제액이 달라질 수 있습니다.</p>
+      </div>
+
+      <h2 id="pension">3. 국민연금의 상한과 하한</h2>
+      <p>국민연금은 계산 방식이 조금 다릅니다. 실제 월급이 아니라 <b>기준소득월액</b>이라는 별도 금액에 요율을 곱합니다. 이 기준소득월액은 1년에 한 번(7월) 결정되고, <b>하한 41만원, 상한 659만원</b>이라는 범위가 있습니다(2026년 7월 ~ 2027년 6월 적용).</p>
+      <ul>
+        <li>월급이 41만원보다 적게 신고되면 → 41만원 기준으로 보험료를 냅니다.</li>
+        <li>월급이 659만원을 넘으면 → 659만원까지만 보험료가 붙습니다. 아무리 많이 받아도 국민연금 근로자 부담은 <b>월 31만 3,025원(659만원 × 4.75%)</b>에서 멈춥니다.</li>
+      </ul>
+      <p>또 하나 기억할 것은 <b>요율이 매년 오른다</b>는 점입니다. 2025년 국민연금법 개정으로 2026년 9.5%(근로자 4.75%)를 시작으로 2033년 13%(근로자 6.5%)까지 매년 0.5%포인트씩 인상됩니다. 연봉이 그대로여도 2027년에는 국민연금 공제액이 늘어납니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>국민연금 보험료율 인상 일정 (근로자 부담분)</caption>
+          <thead>
+            <tr><th scope="col">연도</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2029</th><th scope="col">2031</th><th scope="col">2033</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>전체 요율</td><td>9.5%</td><td>10.0%</td><td>11.0%</td><td>12.0%</td><td>13.0%</td></tr>
+            <tr><td>근로자</td><td>4.75%</td><td>5.0%</td><td>5.5%</td><td>6.0%</td><td>6.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="income-tax">4. 소득세: 총급여에서 결정세액까지</h2>
+      <p>소득세는 여섯 단계를 거칩니다. 급여명세서에 표시되는 금액은 6단계의 결과를 12로 나눈 값입니다.</p>
+      <ol>
+        <li><b>총급여</b> — 1년 동안 받은 과세 대상 급여</li>
+        <li><b>근로소득공제</b> — 일정 비율로 차감 (아래 표)</li>
+        <li><b>소득공제</b> — 인적공제(1명당 연 150만원), 국민연금보험료공제 등</li>
+        <li><b>과세표준</b> — 2·3단계를 뺀 금액. 여기에 세율을 적용</li>
+        <li><b>산출세액</b> — 기본세율(6~45%)로 계산</li>
+        <li><b>세액공제 후 결정세액</b> — 근로소득세액공제, 표준세액공제 등을 빼고, 여기에 지방소득세 10%를 더함</li>
+      </ol>
+
+      <h3>4-1. 근로소득공제</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>근로소득공제 (총급여 구간별, 한도 2,000만원)</caption>
+          <thead><tr><th scope="col">총급여</th><th scope="col">공제액</th></tr></thead>
+          <tbody>
+            <tr><td>500만원 이하</td><td>총급여 × 70%</td></tr>
+            <tr><td>500만원 초과 ~ 1,500만원 이하</td><td>350만원 + (초과분 × 40%)</td></tr>
+            <tr><td>1,500만원 초과 ~ 4,500만원 이하</td><td>750만원 + (초과분 × 15%)</td></tr>
+            <tr><td>4,500만원 초과 ~ 1억원 이하</td><td>1,200만원 + (초과분 × 5%)</td></tr>
+            <tr><td>1억원 초과</td><td>1,475만원 + (초과분 × 2%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4-2. 기본세율</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>종합소득 기본세율 (소득세법 제55조)</caption>
+          <thead><tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr></thead>
+          <tbody>
+            <tr><td>1,400만원 이하</td><td>6%</td><td>0원</td></tr>
+            <tr><td>1,400만원 초과 ~ 5,000만원 이하</td><td>15%</td><td>126만원</td></tr>
+            <tr><td>5,000만원 초과 ~ 8,800만원 이하</td><td>24%</td><td>576만원</td></tr>
+            <tr><td>8,800만원 초과 ~ 1억 5,000만원 이하</td><td>35%</td><td>1,544만원</td></tr>
+            <tr><td>1억 5,000만원 초과 ~ 3억원 이하</td><td>38%</td><td>1,994만원</td></tr>
+            <tr><td>3억원 초과 ~ 5억원 이하</td><td>40%</td><td>2,594만원</td></tr>
+            <tr><td>5억원 초과 ~ 10억원 이하</td><td>42%</td><td>3,594만원</td></tr>
+            <tr><td>10억원 초과</td><td>45%</td><td>6,594만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">산출세액 = 과세표준 × 세율 − 누진공제. 누진공제를 쓰면 구간별로 나누어 더하지 않아도 같은 결과가 나옵니다.</p>
+
+      <h3>4-3. 세액공제: 세금에서 직접 빼는 금액</h3>
+      <ul>
+        <li><b>근로소득세액공제</b> — 산출세액이 130만원 이하면 55%, 넘으면 71만 5,000원 + 초과분의 30%. 다만 총급여에 따라 한도가 있습니다(총급여 3,300만원 이하 74만원, 3,300만~7,000만원 구간은 74만원에서 총급여에 따라 줄어들어 최저 66만원).</li>
+        <li><b>표준세액공제</b> — 의료비·교육비·보험료 같은 특별세액공제를 신청하지 않은 근로자에게 <b>연 13만원</b>을 공제합니다. 연말정산 간소화 자료를 아무것도 올리지 않으면 이 13만원만 적용됩니다.</li>
+        <li><b>지방소득세</b> — 위 과정을 거쳐 정해진 소득세의 10%. 세액공제 대상이 아니라 추가로 붙는 세금입니다.</li>
+      </ul>
+
+      <h2 id="example">5. 월 300만원 예시로 끝까지 계산하기</h2>
+      <p>연봉 3,600만원(월 300만원), 부양가족은 본인 1명, 비과세 급여 없음, 특별세액공제 없음이라는 조건으로 계산해 보겠습니다. 원 단위 절사 방식에 따라 1원 안팎의 차이는 생길 수 있습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>월 300만원 근로자의 월 공제 내역 (2026년 요율)</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col" class="num">계산</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>월 급여(보수월액)</td><td class="num">—</td><td class="num">3,000,000원</td></tr>
+            <tr><td>국민연금</td><td class="num">3,000,000 × 4.75%</td><td class="num">142,500원</td></tr>
+            <tr><td>건강보험</td><td class="num">3,000,000 × 3.595%</td><td class="num">107,850원</td></tr>
+            <tr><td>장기요양보험</td><td class="num">107,850 × 13.14%</td><td class="num">14,171원</td></tr>
+            <tr><td>고용보험</td><td class="num">3,000,000 × 0.9%</td><td class="num">27,000원</td></tr>
+            <tr><td><b>4대보험료 합계</b></td><td class="num">—</td><td class="num"><b>약 291,500원</b></td></tr>
+            <tr><td>소득세(월)</td><td class="num">연 결정세액 1,215,000 ÷ 12</td><td class="num">101,250원</td></tr>
+            <tr><td>지방소득세(월)</td><td class="num">소득세 × 10%</td><td class="num">10,125원</td></tr>
+            <tr><td><b>월 공제 합계</b></td><td class="num">—</td><td class="num"><b>약 403,000원</b></td></tr>
+            <tr><td><b>월 실수령액</b></td><td class="num">3,000,000 − 403,000</td><td class="num"><b>약 2,597,000원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>소득세 쪽 계산을 풀어 보면 이렇습니다.</p>
+      <ol>
+        <li>총급여 36,000,000원</li>
+        <li>근로소득공제 = 750만원 + (36,000,000 − 15,000,000) × 15% = <b>10,650,000원</b></li>
+        <li>근로소득금액 = 36,000,000 − 10,650,000 = 25,350,000원</li>
+        <li>인적공제 1,500,000원 + 국민연금보험료공제 1,710,000원(142,500 × 12) = 3,210,000원</li>
+        <li>과세표준 = 25,350,000 − 3,210,000 = <b>22,140,000원</b></li>
+        <li>산출세액 = 22,140,000 × 15% − 1,260,000 = <b>2,061,000원</b></li>
+        <li>근로소득세액공제 716,000원, 표준세액공제 130,000원 → 결정세액 <b>약 1,215,000원</b></li>
+        <li>지방소득세 = 결정세액 × 10% = 121,500원</li>
+        <li>연간 총부담 약 1,336,500원 → 월 약 111,000원</li>
+      </ol>
+      <p>결과적으로 연봉의 약 <b>13.4%</b>가 매달 빠져나가고, 나머지 86% 남짓이 통장에 들어옵니다. 이 비율은 연봉이 높아질수록 조금씩 올라갑니다. 아래 표는 같은 조건(본인 1인 부양, 비과세 없음)에서 연봉별로 계산한 값입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>연봉별 월 실수령액 비교 (본인 1인 부양, 비과세·특별세액공제 없음 기준)</caption>
+          <thead><tr><th scope="col">연봉</th><th scope="col" class="num">월 급여</th><th scope="col" class="num">4대보험</th><th scope="col" class="num">소득세+지방세</th><th scope="col" class="num">월 실수령</th><th scope="col" class="num">공제율</th></tr></thead>
+          <tbody>
+            <tr><td>3,000만원</td><td class="num">250만원</td><td class="num">242,934원</td><td class="num">44,194원</td><td class="num">2,212,872원</td><td class="num">11.5%</td></tr>
+            <tr><td>3,600만원</td><td class="num">300만원</td><td class="num">291,520원</td><td class="num">111,375원</td><td class="num">2,597,105원</td><td class="num">13.4%</td></tr>
+            <tr><td>4,800만원</td><td class="num">400만원</td><td class="num">388,695원</td><td class="num">253,045원</td><td class="num">3,358,260원</td><td class="num">16.0%</td></tr>
+            <tr><td>6,000만원</td><td class="num">500만원</td><td class="num">485,869원</td><td class="num">401,957원</td><td class="num">4,112,174원</td><td class="num">17.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">이 표의 소득세는 계산기와 같은 간이 가정으로 계산한 값입니다. 부양가족이 늘거나 연금저축·카드 공제를 받으면 실수령액이 조금 늘어납니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="/lotto-calc/tax/">내 연봉으로 바로 계산하기 →</a>
+        <a class="btn btn-ghost" href="/guides/year-end-tax-2026.html" style="background:#eef3fb;color:#1f57c3;border-color:#d6e2f7">연말정산 가이드 보기</a>
+      </div>
+
+      <h2 id="mistakes">6. 자주 틀리는 계산 5가지</h2>
+      <h4>① 연봉의 9.5%를 4대보험료로 계산한다</h4>
+      <p>근로자 부담은 국민연금 4.75% + 건강보험 3.595% + 장기요양(건강보험료의 13.14%) + 고용보험 0.9%입니다. 합치면 보수월액의 <b>약 9.72%</b> 수준이고, 9.5%는 국민연금 전체 요율입니다.</p>
+      <h4>② 4대보험료에 상한이 없다고 생각한다</h4>
+      <p>국민연금은 기준소득월액 659만원, 건강보험은 보수월액 상한이 있어 고소득자도 일정 금액 이상은 공제되지 않습니다. 반대로 국민연금 하한(41만원) 때문에 아르바이트처럼 급여가 적어도 최소 금액이 부과됩니다.</p>
+      <h4>③ 소득세는 월급의 고정 비율이라고 생각한다</h4>
+      <p>소득세는 누진세율이라 월급이 2배가 되면 세금은 2배보다 더 늘어납니다. 또 부양가족 수와 공제 항목에 따라 같은 연봉이라도 사람마다 금액이 다릅니다.</p>
+      <h4>④ 지방소득세를 잊는다</h4>
+      <p>급여명세서에는 소득세와 지방소득세가 따로 표시됩니다. 지방소득세는 소득세의 10%이므로, 소득세만 보고 “세금이 적다”고 판단하면 실제 부담을 놓치게 됩니다.</p>
+      <h4>⑤ 비과세 급여도 4대보험료가 붙는다고 생각한다</h4>
+      <p>비과세 항목은 원칙적으로 보수월액에서 빠집니다. 다만 어떤 항목이 비과세인지, 한도가 얼마인지는 법령과 회사 규정에 따라 다르므로 인사팀에 확인하는 것이 정확합니다.</p>
+
+      <h2 id="check">7. 내 명세서로 확인하는 순서</h2>
+      <p>계산기 결과가 실제와 다르다면 다음 순서로 확인해 보세요.</p>
+      <ol>
+        <li><b>과세 대상 급여를 확인합니다.</b> 명세서의 지급 항목 중 비과세 표시가 된 금액을 뺀 값이 보수월액입니다.</li>
+        <li><b>4대보험료 각 줄을 요율과 대조합니다.</b> 위 표의 요율과 크게 다르면 기준소득월액이 다르거나(국민연금), 보수월액 신고가 다른 경우입니다.</li>
+        <li><b>부양가족 수를 확인합니다.</b> 배우자·자녀를 등록했는지에 따라 소득세가 달라집니다. 회사에 인적공제 신고가 되어 있는지 인사팀에 확인하세요.</li>
+        <li><b>연말정산 결과와 비교합니다.</b> 2월에 정산한 금액이 매달 원천징수한 세금과 다르면 다음 해 월 소득세가 조정됩니다.</li>
+        <li><b>국민연금 기준소득월액을 확인합니다.</b> 국민연금공단 ‘내 연금 알아보기’에서 가입 이력과 기준소득월액을 조회할 수 있습니다.</li>
+      </ol>
+
+      <h2 id="faq">8. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>4대보험료는 연봉 기준으로 계산하나요?</summary>
+          <p>아니요. 국민연금·건강보험·고용보험은 연봉이 아니라 매달 지급되는 보수월액을 기준으로 계산합니다. 보수월액은 과세 대상 급여에서 비과세 항목을 뺀 금액이고, 국민연금은 여기에 기준소득월액 상한 659만원과 하한 41만원을 적용합니다.</p>
+        </details>
+        <details>
+          <summary>월급이 같아도 4대보험료가 다를 수 있나요?</summary>
+          <p>네. 국민연금은 실제 월급이 아니라 1년에 한 번 결정되는 기준소득월액으로 부과되기 때문에 매달 월급의 4.75%와 정확히 일치하지 않을 수 있습니다. 상여금 지급 시기, 비과세 항목, 입사·퇴사 시점에 따라서도 달라집니다.</p>
+        </details>
+        <details>
+          <summary>국민연금 요율은 앞으로도 4.75%인가요?</summary>
+          <p>아니요. 2025년 국민연금법 개정으로 2026년 9.5%(근로자 4.75%)에서 시작해 2033년 13%(근로자 6.5%)까지 매년 0.5%포인트씩 오릅니다. 같은 연봉이라도 해가 지날수록 국민연금 공제액이 늘어납니다.</p>
+        </details>
+        <details>
+          <summary>지방소득세는 어떻게 계산하나요?</summary>
+          <p>지방소득세는 결정된 소득세의 10%입니다. 소득세를 먼저 계산한 뒤 그 10%를 별도로 더하기 때문에, 급여명세서에서 소득세와 지방소득세가 두 줄로 표시됩니다.</p>
+        </details>
+        <details>
+          <summary>계산기 결과와 급여명세서 금액이 다르면 어느 쪽이 맞나요?</summary>
+          <p>급여명세서가 맞습니다. 계산기는 본인 1인 부양, 비과세 없음 같은 단순한 가정으로 계산한 참고값이고, 실제로는 회사의 상여 지급 방식, 부양가족 수, 비과세 급여, 국민연금 기준소득월액 결정 시점이 모두 반영됩니다.</p>
+        </details>
+      </div>
+
+      <hr>
+      <h3>참고 자료</h3>
+      <ul class="srcs">
+        <li>4대사회보험 정보연계센터 — 2026년 보험료율 및 기준소득월액 상·하한(2026.7.1~2027.6.30)</li>
+        <li>국민건강보험공단 — 2026년도 보험료율 인상 안내(건강보험 7.19%, 장기요양 0.9448%)</li>
+        <li>고용노동부 고시 — 2026년 적용 최저임금 시간급 10,320원, 월 환산 2,156,880원</li>
+        <li>소득세법 제47조·제48조·제50조·제55조·제59조, 지방세법 제103조의13</li>
+      </ul>
+      <p class="disclaimer">이 글은 2026년 12월 기준 공개된 법령과 고시를 참고해 작성한 <b>참고 자료</b>입니다. 세율·요율은 국회 의결과 시행령에 따라 바뀔 수 있고, 개인의 실제 공제액은 회사 정산 방식과 가족 상황에 따라 달라집니다. 세무 판단이 필요한 경우 세무사나 국세청 상담(126)을 이용하세요.</p>
+
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="fbrand">새싹랩 <small>SEED LAB</small></div></div>
+      <nav class="fnav" aria-label="바닥글 메뉴">
+        <a href="/">홈</a>
+        <a href="/guides/">가이드</a>
+        <a href="/about.html">소개·문의</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p>새싹랩은 1인 사업자와 AI가 함께 운영하는 생활·금융 도구 사이트입니다. 가이드는 참고용 자료이며 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

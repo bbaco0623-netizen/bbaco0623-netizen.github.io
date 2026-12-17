@@ -1,0 +1,96 @@
+# 새싹랩 (Seed Lab) — 루트 사이트
+
+`https://bbaco0623-netizen.github.io/` 의 **루트 사이트**입니다.
+기존 계산기(`/lotto-calc/…`)는 별도 저장소(`bbaco0623-netizen/lotto-calc`)에 그대로 두고, 이 저장소는 그 계산기들을 묶는 **허브 + 가이드 + 정책 페이지** 역할만 합니다.
+
+- 운영: 새싹 컴퍼니 (새싹랩)
+- 호스팅: GitHub Pages (main 브랜치 / 루트)
+- 외부 의존: 없음 (CDN·폰트·라이브러리 0, JS는 문의 주소 표시용 소량)
+
+---
+
+## 1. 페이지 구성
+
+| 경로 | 역할 | 내용 |
+| --- | --- | --- |
+| `/` (`index.html`) | 허브 메인 | 계산기 4종 카드, 2026년 주요 기준 표, 가이드 링크, FAQ(구조화 데이터 포함) |
+| `/guides/` | 가이드 목록 | 가이드 4편 소개와 읽는 순서 |
+| `/guides/insurance-2026.html` | 가이드 01 | 2026년 4대보험료와 월 실수령액 계산법 |
+| `/guides/severance-unemployment.html` | 가이드 02 | 퇴직금·실업급여 수급 조건 총정리 |
+| `/guides/year-end-tax-2026.html` | 가이드 03 | 연말정산 구조와 절세 우선순위 |
+| `/guides/lotto-tax.html` | 가이드 04 | 로또 당첨금 세금, 200만원과 3억원의 의미 |
+| `/about.html` | 소개 | 운영 주체, 제작 방식, 편집 원칙, 문의 |
+| `/privacy.html` | 개인정보처리방침 | 계산값 처리, 쿠키, Google AdSense·제3자 광고 안내 |
+| `/terms.html` | 이용약관 | 면책, 지적재산권, 제휴 링크 고지 |
+| `/404.html` | 오류 페이지 | 홈·계산기로 안내 |
+| `/robots.txt` | 크롤러 규칙 | 전체 허용 + sitemap |
+| `/sitemap.xml` | 사이트맵 | 루트·가이드·정책 + `/lotto-calc/…` 5개 URL |
+| `/google980e57127e19c755.html` | Search Console 확인 | 루트 도메인 소유권 확인용 |
+| `/assets/style.css` | 공통 스타일 | 모든 페이지 공유 (모바일·PC 반응형) |
+
+계산기 본체는 이 저장소에 없습니다. `/lotto-calc/` 아래 경로는 `lotto-calc` 저장소가 제공합니다.
+
+---
+
+## 2. 수정할 때
+
+- **공통 디자인** — `assets/style.css`의 `:root` 변수(색·그림자)를 고치면 모든 페이지에 반영됩니다.
+- **기준값(요율·금액)** — 숫자는 `index.html`의 “2026년, 숫자로 먼저 확인할 것” 표와 각 가이드 표에 들어 있습니다. 법령·고시가 바뀌면 **표 → 가이드 본문 → 계산기(`lotto-calc`)** 순서로 함께 고쳐야 숫자가 어긋나지 않습니다.
+- **문의 이메일** — `about.html`, `privacy.html`, `terms.html` 끝의 작은 `<script>` 안 `u = ['bbaco0623','gmail','com']` 배열만 바꾸면 됩니다(주소를 그대로 두지 않아 스팸 수집을 줄이는 방식).
+- **새 가이드 추가** — `guides/` 안에 파일을 만들고, `guides/index.html` 목록과 `sitemap.xml`에 URL을 추가합니다.
+
+---
+
+## 3. 애드센스 붙이는 절차
+
+1. `https://adsense.google.com` 에서 사이트 `bbaco0623-netizen.github.io` 추가 → 소유권 확인(사이트에 코드 삽입 또는 `ads.txt`).
+2. 승인 후 받은 `ca-pub-XXXXXXXXXXXXXXXX` 값을 아래 세 곳에 넣습니다.
+   - 모든 페이지 `</head>` 직전에 공통 스크립트:
+     ```html
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     ```
+   - 광고를 넣을 위치(예: 허브 카드 아래, 가이드 본문 중간, 글 끝)에 슬롯:
+     ```html
+     <ins class="adsbygoogle" style="display:block"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="0000000000"
+          data-ad-format="auto" data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+     ```
+3. 루트에 `ads.txt` 추가: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+4. 심사 전에는 광고 슬롯을 넣지 않아도 됩니다. 승인 전 광고 코드를 넣으면 빈 영역만 보입니다.
+
+> `github.io` 같은 무료 하위 도메인은 애드센스 승인이 까다로운 경우가 있습니다. 반려되면 도메인 연결을 검토합니다.
+
+---
+
+## 4. 확인 방법
+
+```bash
+python3 -m http.server 8000   # 이 폴더에서 실행 후 http://localhost:8000
+```
+
+배포 후에는 아래 주소가 200으로 열리는지 확인합니다.
+
+```
+https://bbaco0623-netizen.github.io/
+https://bbaco0623-netizen.github.io/guides/
+https://bbaco0623-netizen.github.io/guides/insurance-2026.html
+https://bbaco0623-netizen.github.io/guides/severance-unemployment.html
+https://bbaco0623-netizen.github.io/guides/year-end-tax-2026.html
+https://bbaco0623-netizen.github.io/guides/lotto-tax.html
+https://bbaco0623-netizen.github.io/about.html
+https://bbaco0623-netizen.github.io/privacy.html
+https://bbaco0623-netizen.github.io/terms.html
+https://bbaco0623-netizen.github.io/robots.txt
+https://bbaco0623-netizen.github.io/sitemap.xml
+```
+
+---
+
+## 5. 콘텐츠 원칙
+
+- 계산기와 가이드는 **참고용**이며 세무·법률 자문이 아닙니다. 각 페이지 하단에 면책 문구를 둡니다.
+- 요율·고시 출처(4대사회보험 정보연계센터, 국민건강보험공단, 고용노동부, 국세청, 국가법령정보센터)를 본문에 적습니다.
+- 가이드 숫자와 계산기 결과가 어긋나지 않도록, 예시 값은 계산기 코어로 검산한 값을 씁니다.
+- 복권 관련 페이지에는 “복권위원회·동행복권과 무관, 만 19세 미만 구매 불가”를 명시합니다.

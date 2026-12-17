@@ -1,0 +1,16 @@
+# 새싹랩 — 생활·금융 계산기와 가이드 (https://bbaco0623-netizen.github.io/)
+# 모든 검색엔진의 수집을 허용합니다.
+
+User-agent: *
+Allow: /
+Disallow: /*?*
+
+# 이미지 검색 허용
+User-agent: Googlebot-Image
+Allow: /
+
+# 광고 크롤러(애드센스) 허용
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://bbaco0623-netizen.github.io/sitemap.xml

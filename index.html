@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹랩 | 무료 생활·금융 계산기와 가이드 — 로또 실수령액·월급 실수령액·퇴직금</title>
+<meta name="description" content="회원가입 없이 쓰는 무료 계산기 4종과 실용 가이드. 로또 당첨금 실수령액·번호 조합기, 2026 월급 실수령액·연말정산, 퇴직금·퇴직소득세·실업급여를 한 화면에서 계산하고, 4대보험·연말정산·퇴직 절차는 가이드로 정리했습니다.">
+<meta name="keywords" content="무료 계산기, 실수령액 계산기, 로또 실수령액, 월급 실수령액, 2026 4대보험, 연말정산 환급, 퇴직금 계산기, 실업급여 계산기, 새싹랩">
+<meta name="author" content="새싹랩 (새싹 컴퍼니)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d2036">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://bbaco0623-netizen.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새싹랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="새싹랩 | 무료 생활·금융 계산기와 가이드">
+<meta property="og:description" content="로또 실수령액·번호 조합기, 2026 월급 실수령액·연말정산, 퇴직금·실업급여 계산기를 무료로. 계산 근거와 절차는 가이드로 함께 정리했습니다.">
+<meta property="og:url" content="https://bbaco0623-netizen.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="새싹랩 | 무료 생활·금융 계산기와 가이드">
+<meta name="twitter:description" content="2026년 기준 무료 계산기 4종과 실용 가이드. 회원가입 없이, 입력값은 브라우저 밖으로 나가지 않습니다.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d2036'/%3E%3Cpath d='M32 50V26' stroke='%2377d3a9' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c-9 0-14-5-14-12 9 0 14 5 14 12z' fill='%233cc29a'/%3E%3Cpath d='M32 34c9 0 14-5 14-12-9 0-14 5-14 12z' fill='%23ffc247'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "새싹랩",
+      "alternateName": "Seed Lab",
+      "url": "https://bbaco0623-netizen.github.io/",
+      "inLanguage": "ko",
+      "description": "생활·금융 계산기와 실용 가이드를 무료로 제공하는 사이트입니다.",
+      "publisher": { "@type": "Organization", "name": "새싹랩", "url": "https://bbaco0623-netizen.github.io/about.html" }
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "새싹랩 무료 계산기",
+      "url": "https://bbaco0623-netizen.github.io/",
+      "inLanguage": "ko",
+      "isPartOf": { "@type": "WebSite", "name": "새싹랩", "url": "https://bbaco0623-netizen.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계산기에 입력한 값이 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 사용자의 브라우저 안에서만 이루어지고, 급여나 당첨금 같은 입력값은 서버로 전송되거나 저장되지 않습니다. 회원가입과 로그인도 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "새싹랩 계산기는 언제 기준으로 만들어졌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%, 고용보험 실업급여 0.9%)과 2026년 최저임금 10,320원, 2026년 구직급여 상한액 68,100원·하한액 66,048원을 반영했습니다. 요율이 바뀌면 각 계산기 안의 기준 요율 표를 먼저 갱신합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과를 실제 금액과 똑같이 믿어도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "참고용 간이 계산입니다. 회사의 급여 정산 방식, 비과세 항목, 부양가족 요건, 고용센터의 수급 자격 판정에 따라 실제 금액은 달라질 수 있습니다. 최종 금액은 급여명세서·원천징수영수증·고용24 안내로 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "휴대폰에서도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 모든 계산기와 가이드는 휴대폰 화면에 맞춰 만들어져 앱 설치 없이 브라우저에서 바로 쓸 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사이트 운영 비용은 어떻게 마련하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "계산기와 가이드는 모두 무료로 제공하며, 운영 비용은 페이지에 표시되는 광고 수익으로 충당합니다. 광고가 계산 결과나 계산 기능에 영향을 주지는 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">🌱</span>
+      <span class="txt">새싹랩<small>SEED LAB · FREE TOOLS</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#calculators" class="is-here">계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">2026년 요율·고시 반영</span>
+    <h1>월급에서 세금까지,<br><span class="accent">숫자로 확인하는 생활 금융</span></h1>
+    <p class="lead">로또 당첨금 실수령액부터 월급 실수령액, 연말정산 환급액, 퇴직금과 실업급여까지. 계산기로 바로 확인하고, 계산 근거와 절차는 가이드로 정리했습니다. 회원가입 없이, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+    <div class="chips">
+      <span class="chip">무료 계산기 <b>4종</b></span>
+      <span class="chip">가이드 <b>4편</b></span>
+      <span class="chip">2026 최저임금 <b>10,320원</b></span>
+      <span class="chip">모바일 지원 · <b>설치 없음</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#calculators">계산기 고르기 →</a>
+      <a class="btn btn-ghost" href="/guides/">가이드 읽기</a>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap">
+
+    <section id="calculators">
+      <div class="sec-head">
+        <h2>무료 계산기 4종</h2>
+        <p class="sub">카드를 누르면 해당 계산기로 바로 이동합니다. 모든 계산은 서버 없이 브라우저 안에서 끝납니다.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="/lotto-calc/">
+          <div class="top">
+            <span class="ico g" aria-hidden="true">로</span>
+            <span class="t"><b>로또 당첨금 실수령액·번호 조합기</b><span>기타소득세 · 5게임 생성</span></span>
+          </div>
+          <p>당첨금을 넣으면 원천징수 세금과 실제로 받는 금액이 바로 나옵니다. 1~45 번호판에서는 고정수·제외수를 골라 5게임을 만들 수 있습니다.</p>
+          <ul>
+            <li>200만원 이하 비과세 / 초과~3억원 22% / 3억원 초과분 33%</li>
+            <li>구간별 소득세·지방소득세 내역 표</li>
+            <li>당첨금이 200만원을 살짝 넘을 때 손해인 구간 경고</li>
+          </ul>
+          <span class="go g">실수령액 계산하기 →</span>
+        </a>
+
+        <a class="card" href="/lotto-calc/tax/">
+          <div class="top">
+            <span class="ico b" aria-hidden="true">월</span>
+            <span class="t"><b>2026 월급 실수령액·연말정산 계산기</b><span>4대보험 · 13월의 월급</span></span>
+          </div>
+          <p>연봉이나 월급만 넣으면 4대보험료와 근로소득세·지방소득세를 뺀 월 실수령액이 나옵니다. 카드 공제와 연금저축 납입액으로 연말정산 환급액도 계산해 볼 수 있습니다.</p>
+          <ul>
+            <li>국민연금 4.75% · 건강보험 3.595% · 고용보험 0.9% (근로자 부담)</li>
+            <li>국민연금 기준소득월액 상한 659만원 반영</li>
+            <li>신용카드·체크카드 소득공제, 연금저축·IRP 세액공제</li>
+          </ul>
+          <span class="go">월 실수령액 계산하기 →</span>
+        </a>
+
+        <a class="card" href="/lotto-calc/retire/">
+          <div class="top">
+            <span class="ico a" aria-hidden="true">퇴</span>
+            <span class="t"><b>2026 퇴직금·실업급여 계산기</b><span>퇴직소득세 · 소정급여일수</span></span>
+          </div>
+          <p>입사일·퇴직일과 최근 3개월 급여를 넣으면 퇴직금과 퇴직소득세가, 이직 예정이라면 실업급여 1일 수령액과 받는 일수까지 함께 나옵니다.</p>
+          <ul>
+            <li>퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365</li>
+            <li>근속연수공제·환산급여공제를 반영한 세후 금액</li>
+            <li>2026년 구직급여 하한 66,048원 / 상한 68,100원</li>
+          </ul>
+          <span class="go a">퇴직금 계산하기 →</span>
+        </a>
+
+        <a class="card" href="/lotto-calc/links/">
+          <div class="top">
+            <span class="ico n" aria-hidden="true">링</span>
+            <span class="t"><b>생활용품 링크 모음</b><span>직접 써 본 아이템 메모</span></span>
+          </div>
+          <p>계산기와 함께 운영하는 생활용품 링크 모음입니다. 실제로 사용해 보고 남긴 짧은 메모와 함께 정리했습니다.</p>
+          <ul>
+            <li>무선 센서등 · 케이블 홀더 · 보풀 제거기</li>
+            <li>일부 링크는 제휴(파트너스) 링크를 포함합니다</li>
+          </ul>
+          <span class="go n">링크 모음 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>2026년, 숫자로 먼저 확인할 것</h2>
+        <p class="sub">계산기와 가이드에 공통으로 쓰인 기준값입니다. 법령·고시가 바뀌면 이 표와 각 계산기를 함께 갱신합니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>2026년 기준 주요 금액·요율 (출처: 고용노동부·보건복지부·국민건강보험공단·4대사회보험 정보연계센터)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">2026년 기준</th><th scope="col">어디에 쓰이나</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>최저임금</td><td>시간급 10,320원 / 월 2,156,880원(209시간)</td><td>실업급여 하한액, 급여 점검</td></tr>
+            <tr><td>국민연금</td><td>전체 9.5% (근로자 4.75%)</td><td>월 실수령액</td></tr>
+            <tr><td>건강보험</td><td>전체 7.19% (근로자 3.595%)</td><td>월 실수령액</td></tr>
+            <tr><td>장기요양보험</td><td>0.9448% (건강보험료의 13.14%)</td><td>월 실수령액</td></tr>
+            <tr><td>고용보험(실업급여)</td><td>전체 1.8% (근로자 0.9%)</td><td>월 실수령액</td></tr>
+            <tr><td>구직급여 1일액</td><td>하한 66,048원 / 상한 68,100원</td><td>실업급여</td></tr>
+            <tr><td>소정급여일수</td><td>120 ~ 270일</td><td>실업급여</td></tr>
+            <tr><td>로또 당첨금 세율</td><td>200만원 초과~3억원 22%, 3억원 초과분 33%</td><td>로또 실수령액</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">표의 숫자는 일반적인 직장가입자 기준입니다. 개인의 소득·가입 이력·회사 규정에 따라 실제 금액은 달라집니다.</p>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>계산기와 함께 읽는 가이드</h2>
+        <p class="sub">계산 결과가 왜 그렇게 나오는지, 제도는 어떤 조건에서 적용되는지를 정리했습니다.</p>
+      </div>
+      <div class="glist">
+        <a class="gcard" href="/guides/insurance-2026.html">
+          <span class="num" aria-hidden="true">01</span>
+          <span>
+            <b>2026년 4대보험료와 월 실수령액 계산법</b>
+            <span class="meta">가이드 · 8분</span>
+            <p>요율표, 국민연금 상한·하한, 소득세 계산 순서, 300만원·500만원 예시까지 단계별로.</p>
+          </span>
+        </a>
+        <a class="gcard" href="/guides/severance-unemployment.html">
+          <span class="num" aria-hidden="true">02</span>
+          <span>
+            <b>퇴직금·실업급여 수급 조건 총정리</b>
+            <span class="meta">가이드 · 11분</span>
+            <p>퇴직금 발생 요건과 평균임금, 퇴직소득세 계산 순서, 실업급여 180일 요건과 신청 절차.</p>
+          </span>
+        </a>
+        <a class="gcard" href="/guides/year-end-tax-2026.html">
+          <span class="num" aria-hidden="true">03</span>
+          <span>
+            <b>연말정산 구조와 절세 우선순위</b>
+            <span class="meta">가이드 · 9분</span>
+            <p>총급여에서 결정세액까지의 흐름, 카드 공제 25% 문턱, 연금저축·IRP 세액공제 한도.</p>
+          </span>
+        </a>
+        <a class="gcard" href="/guides/lotto-tax.html">
+          <span class="num" aria-hidden="true">04</span>
+          <span>
+            <b>로또 당첨금 세금, 200만원과 3억원의 의미</b>
+            <span class="meta">가이드 · 6분</span>
+            <p>비과세 문턱과 22%·33% 구간, 실효세율 표, 200만원을 살짝 넘길 때 생기는 역전 구간.</p>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid2">
+        <div class="panel">
+          <h3>새싹랩이 계산기를 만드는 방식</h3>
+          <ul class="checklist">
+            <li><b>근거를 같이 공개합니다.</b> 요율·고시 금액을 페이지 안에 표로 두고, 어떤 법 조항을 따랐는지 적습니다.</li>
+            <li><b>중간 단계를 보여 줍니다.</b> 결과만 던지지 않고 평균임금, 근속연수공제, 환산급여처럼 계산 과정을 표로 보여 줍니다.</li>
+            <li><b>입력값을 보내지 않습니다.</b> 서버가 없는 정적 사이트라 급여·당첨금이 어디로도 전송되지 않습니다.</li>
+            <li><b>틀린 부분은 고칩니다.</b> 요율이 바뀌거나 오류를 발견하면 계산기와 가이드, 이 표를 함께 수정합니다.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>이런 때 쓰세요</h3>
+          <ul>
+            <li><b>이직·퇴사를 앞두고</b> — 퇴직금과 퇴직소득세, 실업급여 예상액을 미리 확인할 때</li>
+            <li><b>연봉 협상이나 이직 제안을 받았을 때</b> — 연봉이 올라도 실수령액이 얼마나 늘어나는지 볼 때</li>
+            <li><b>연말정산 시즌</b> — 카드·연금저축 조합에 따라 환급액이 어떻게 달라지는지 볼 때</li>
+            <li><b>당첨금이 생겼을 때</b> — 세금과 실제 수령액, 지급 절차를 확인할 때</li>
+          </ul>
+          <p class="small muted" style="margin-top:14px">계산기는 참고용 도구이며 세무·법률 자문이 아닙니다. 자세한 내용은 <a href="/about.html">소개</a>를 봐 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="sec-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <details open>
+        <summary>계산기에 입력한 값이 저장되거나 전송되나요?</summary>
+        <p>아니요. 모든 계산은 사용자의 브라우저 안에서만 이루어지고, 급여나 당첨금 같은 입력값은 서버로 전송되거나 저장되지 않습니다. 회원가입과 로그인도 없습니다.</p>
+      </details>
+      <details>
+        <summary>새싹랩 계산기는 언제 기준으로 만들어졌나요?</summary>
+        <p>2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%, 고용보험 실업급여 0.9%)과 2026년 최저임금 10,320원, 2026년 구직급여 상한액 68,100원·하한액 66,048원을 반영했습니다. 요율이 바뀌면 각 계산기 안의 기준 요율 표를 먼저 갱신합니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과를 실제 금액과 똑같이 믿어도 되나요?</summary>
+        <p>참고용 간이 계산입니다. 회사의 급여 정산 방식, 비과세 항목, 부양가족 요건, 고용센터의 수급 자격 판정에 따라 실제 금액은 달라질 수 있습니다. 최종 금액은 급여명세서·원천징수영수증·고용24 안내로 확인하세요.</p>
+      </details>
+      <details>
+        <summary>휴대폰에서도 쓸 수 있나요?</summary>
+        <p>네. 모든 계산기와 가이드는 휴대폰 화면에 맞춰 만들어져 앱 설치 없이 브라우저에서 바로 쓸 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>사이트 운영 비용은 어떻게 마련하나요?</summary>
+        <p>계산기와 가이드는 모두 무료로 제공하며, 운영 비용은 페이지에 표시되는 광고 수익으로 충당합니다. 광고가 계산 결과나 계산 기능에 영향을 주지는 않습니다.</p>
+      </details>
+    </section>
+
+    <div class="band">
+      <div>
+        <b>월급명세서가 이해되지 않을 때</b>
+        <span>4대보험료와 세금이 어떻게 계산되는지, 가이드에서 순서대로 확인하세요.</span>
+      </div>
+      <a class="btn btn-primary" href="/guides/insurance-2026.html">4대보험 가이드 보기 →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">새싹랩 <small>SEED LAB</small></div>
+      </div>
+      <nav class="fnav" aria-label="바닥글 메뉴">
+        <a href="/">홈</a>
+        <a href="/guides/">가이드</a>
+        <a href="/about.html">소개·문의</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p>새싹랩은 1인 사업자와 AI가 함께 운영하는 생활·금융 도구 사이트입니다. 계산기와 가이드는 2026년 공개된 법령·고시를 참고해 만든 <b>참고용 자료</b>이며, 세무·법률·노무 자문이 아닙니다. 실제 금액과 자격 판정은 관계 기관과 소속 회사의 안내를 우선하세요.<br>
+    계산기 입력값은 서버로 전송되지 않습니다. 사이트 이용에는 쿠키가 사용될 수 있으며, 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
