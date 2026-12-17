@@ -25,6 +25,7 @@
 | `/404.html` | 오류 페이지 | 홈·계산기로 안내 |
 | `/robots.txt` | 크롤러 규칙 | 전체 허용 + sitemap |
 | `/sitemap.xml` | 사이트맵 | 루트·가이드·정책 + `/lotto-calc/…` 5개 URL |
+| `/ads.txt` | 애드센스 승인 관리 | `google.com, pub-2560972797723654, DIRECT, f08c47fec0942fa0` |
 | `/google980e57127e19c755.html` | Search Console 확인 | 루트 도메인 소유권 확인용 |
 | `/assets/style.css` | 공통 스타일 | 모든 페이지 공유 (모바일·PC 반응형) |
 
@@ -44,7 +45,14 @@
 ## 3. 애드센스 붙이는 절차
 
 1. `https://adsense.google.com` 에서 사이트 `bbaco0623-netizen.github.io` 추가 → 소유권 확인(사이트에 코드 삽입 또는 `ads.txt`).
-2. 승인 후 받은 `ca-pub-XXXXXXXXXXXXXXXX` 값을 아래 세 곳에 넣습니다.
+
+> **2026-12-17 반영 완료** — 게시자 ID는 `pub-2560972797723654` (`ca-pub-2560972797723654`).
+> 이 저장소의 10개 페이지와 `lotto-calc` 저장소의 5개 페이지 `<head>`에
+> `<meta name="google-adsense-account" content="ca-pub-2560972797723654">` 와 자동 광고 스크립트를 넣었고,
+> 루트에 `ads.txt`를 두었습니다(커밋 `8a278c4` / `lotto-calc` `b5ebbb9`).
+> 남은 일: adsense.google.com에 사이트 등록 → 심사 신청 → 승인 후 광고 슬롯 배치(2번).
+
+2. 승인 후 받은 `ca-pub-XXXXXXXXXXXXXXXX` 값을 아래 세 곳에 넣습니다. (게시자 ID는 이미 위 값으로 반영되어 있으니, 슬롯만 추가하면 됩니다.)
    - 모든 페이지 `</head>` 직전에 공통 스크립트:
      ```html
      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -84,7 +92,10 @@ https://bbaco0623-netizen.github.io/privacy.html
 https://bbaco0623-netizen.github.io/terms.html
 https://bbaco0623-netizen.github.io/robots.txt
 https://bbaco0623-netizen.github.io/sitemap.xml
+https://bbaco0623-netizen.github.io/ads.txt
 ```
+
+애드센스 코드가 실제로 내려오는지는 페이지 소스에서 `ca-pub-2560972797723654` 를 찾아 확인합니다(페이지마다 메타 1회·스크립트 1회, 총 2회).
 
 ---
 
