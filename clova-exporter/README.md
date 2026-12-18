@@ -2,22 +2,24 @@
 
 이 폴더는 Chrome Web Store에 제출하는 **개인정보처리방침 공개 URL**과 제품 안내 랜딩을 담고 있습니다. 정적 HTML만 있어 별도 빌드가 필요 없습니다.
 
-## 배포 방법 (어느 하나)
+## 배포 상태 — ✅ 완료 (2026-12-18)
 
-### 방법 A — 저장소 `/docs` 폴더 (권장, 현재 URL과 일치)
-1. 공개 저장소 `bbaco0623-netizen/clova-exporter` 생성.
-2. 이 폴더의 파일 전부를 저장소의 `docs/` 폴더로 push (`privacy.html`, `privacy_en.html`, `index.html`, `.nojekyll`).
-3. 저장소 Settings → Pages → Source: **Deploy from a branch** → Branch `main` / Folder **`/docs`** → Save.
+- 배포 위치: 루트 사이트 저장소 `bbaco0623-netizen/bbaco0623-netizen.github.io`의 **`/clova-exporter/`** 하위 경로
+  - Pages 설정: `main` 브랜치 / `/` (root) 빌드 (기존 루트 사이트와 같은 저장소)
+  - 커밋: `4d2e3ff` — "14호 클로바노트 내보내기: 개인정보처리방침·랜딩 페이지 /clova-exporter/ 공개"
+  - 이 폴더의 파일 `privacy.html`, `privacy_en.html`, `index.html`, `.nojekyll`, `README.md`를 그대로 복사해 push했습니다. 기존 루트 사이트 파일은 변경하지 않았습니다.
 
-### 방법 B — 저장소 루트
-1. 같은 저장소 루트에 이 폴더의 파일을 그대로 push.
-2. Settings → Pages → Branch `main` / `/ (root)`.
-
-## 공개 URL
+## 공개 URL (모두 HTTP 200 확인, 2026-12-18)
 
 - 한국어 방침: https://bbaco0623-netizen.github.io/clova-exporter/privacy.html
 - English policy: https://bbaco0623-netizen.github.io/clova-exporter/privacy_en.html
 - 랜딩: https://bbaco0623-netizen.github.io/clova-exporter/
+
+## 수정·재배포 방법
+
+1. 이 폴더의 파일을 고칩니다.
+2. `bbaco0623-netizen/bbaco0623-netizen.github.io` 저장소를 clone/pull 해 `clova-exporter/`에 같은 파일을 덮어쓰고 commit·push합니다.
+3. 1~2분 뒤 위 세 URL이 HTTP 200인지 확인합니다.
 
 URL이 바뀌면 `extension/src/config.js`(`PRIVACY_URL`·`PRIVACY_URL_EN`), `store/listing_ko.md`, `store/listing_en.md`, `store/privacy_practices_ko.md`, `store/submission_checklist_ko.md`를 함께 고치고 `scripts/build_zip.py`로 ZIP을 다시 만드세요.
 
