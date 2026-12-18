@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Meeting Notes Bulk Export (ClovaNote Exporter)</title>
+  <meta name="description" content="Privacy Policy for the Meeting Notes Bulk Export Chrome extension. Your notes never leave your browser.">
+  <style>
+    :root { --ink:#15211b; --muted:#5d6d64; --line:#dfe7e2; --accent:#0e8a5f; --accent-weak:#e7f4ed; --bg:#f3f7f4; --warn-bg:#fff5e1; --warn:#8a5408; --warn-line:#f2d9a6; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans", system-ui, sans-serif; font-size:15px; line-height:1.7; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
+    header.page { display:flex; align-items:center; gap:12px; margin-bottom: 18px; }
+    .mark { width:40px; height:40px; border-radius:11px; background:linear-gradient(145deg,#12976a,#0b6f4d); display:grid; place-items:center; flex:none; }
+    .mark svg { width:24px; height:24px; }
+    header.page h1 { font-size:21px; margin:0; letter-spacing:-0.02em; }
+    header.page p { margin:2px 0 0; font-size:12.5px; color:var(--muted); }
+    main.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding: 26px 26px 30px; box-shadow: 0 1px 2px rgba(17,32,25,.05), 0 10px 26px rgba(17,32,25,.05); }
+    h2 { font-size:17px; margin: 26px 0 8px; letter-spacing:-0.01em; }
+    h2:first-of-type { margin-top: 8px; }
+    p, li { color:#33423a; }
+    ul { padding-left: 20px; margin: 6px 0 10px; }
+    li { margin-bottom: 4px; }
+    .summary { background: var(--accent-weak); border:1px solid #c7e5d5; border-radius:12px; padding:14px 16px; margin: 14px 0 6px; }
+    .summary strong { display:block; font-size:15px; margin-bottom:6px; color:#0a4a35; }
+    .disclaimer { background: var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn); border-radius:12px; padding:12px 16px; font-size:13.5px; margin-top: 20px; }
+    table { width:100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 13.5px; }
+    th, td { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+    th { background:#f7faf8; font-weight:700; width: 30%; }
+    code { background:#eef3f0; border-radius:5px; padding:1px 5px; font-size: 12.5px; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    a { color: #0a6c4a; font-weight:600; }
+    footer.site { margin-top: 18px; font-size: 12.5px; color: var(--muted); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3.2c2.9 0 5.2 2.2 5.2 5.1 0 .5-.1 1-.2 1.4 1.7.7 2.9 2.3 2.9 4.2 0 2.5-2.1 4.5-4.8 4.5H8.9C6.2 18.4 4.1 16.4 4.1 13.9c0-1.9 1.2-3.5 2.9-4.2-.1-.4-.2-.9-.2-1.4C6.8 5.4 9.1 3.2 12 3.2Z" fill="#fff" fill-opacity=".96"/>
+          <path d="M12 18.2V9.4m0 0-2.6 2.4M12 9.4l2.6 2.4" stroke="#0b6f4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8.2 18.2h7.6" stroke="#0b6f4d" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Privacy Policy</h1>
+        <p>Meeting Notes Bulk Export — ClovaNote Exporter (Chrome extension) · v1.0 · Effective 2026-12-18</p>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="summary">
+        <strong>In short</strong>
+        <ul>
+          <li><b>Your notes never leave your browser.</b> The extension reads your own notes from ClovaNote (clovanote.naver.com) using your existing browser session and builds TXT · MD · SRT · ZIP files locally on your computer. Nothing is sent to the developer or any third-party server.</li>
+          <li><b>We never ask for your ID or password.</b> The extension reuses the login session you already have on clovanote.naver.com.</li>
+          <li><b>No collection, selling or sharing.</b> No ads, no analytics, no tracking.</li>
+          <li><b>Your own notes only.</b> The extension cannot edit, delete or share notes.</li>
+        </ul>
+      </div>
+
+      <h2>1. Controller and scope</h2>
+      <p>This policy applies to the Chrome extension <b>"Meeting Notes Bulk Export" (ClovaNote Exporter)</b> and its static website hosted on GitHub Pages (the "Service"), provided by Seed Lab ("we", "us").</p>
+      <p>Contact: <a href="mailto:bbaco0623@gmail.com">bbaco0623@gmail.com</a></p>
+
+      <h2>2. Information the extension processes</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>Local browser storage<br>(<code>chrome.storage.local</code>)</th>
+            <td>Random device UUID · workspace ID · temporary ClovaNote session ID · plan state and lifetime export count · promo code · license key (if entered) · export history (note ID, time, formats). <b>Stored only in your browser; never transmitted.</b> Used for the free quota, plan activation, skipping already-exported notes and session reuse.</td>
+          </tr>
+          <tr>
+            <th>ClovaNote API requests<br>(<code>clovanote-api.naver.com</code>)</th>
+            <td>Using the login cookies you already have on clovanote.naver.com, the extension reads your own note list and details (title, date, duration, attendees) plus transcript, AI summary and memos (and the merged original audio only if you enable "include audio"). Requests go directly from your browser to NAVER's ClovaNote service (we have no server). The content is converted to files in browser memory and saved to your Downloads folder; we never see or keep it.</td>
+          </tr>
+          <tr>
+            <th>Payment / license (optional, Polar)</th>
+            <td>If you buy a Pro license, checkout is handled by Polar Software, Inc. We never receive card details, and no note content is sent to Polar. If you enter a license key, only the key itself is sent to Polar's API to validate it.</td>
+          </tr>
+          <tr>
+            <th>Promo code</th>
+            <td>Stored on your device only; never transmitted.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Collection, use and disclosure</h2>
+      <ul>
+        <li>We do <b>not collect or store</b> personal data through the extension (there is no developer server).</li>
+        <li>We do <b>not sell, rent or share</b> personal data with third parties.</li>
+        <li>Note content is used solely to perform the export you requested, consistent with the Chrome Web Store Limited Use requirements.</li>
+      </ul>
+
+      <h2>4. Permissions and why they are needed</h2>
+      <table>
+        <tbody>
+          <tr><th><code>storage</code></th><td>Store quota, plan, promo code and export history locally.</td></tr>
+          <tr><th><code>https://clovanote.naver.com/*</code></th><td>Read the workspace ID from your open ClovaNote tab and, when needed, relay same-origin requests through it.</td></tr>
+          <tr><th><code>https://clovanote-api.naver.com/*</code></th><td>Read your note list and details with your existing login session.</td></tr>
+        </tbody>
+      </table>
+      <p>The extension loads no remote code and accesses no other sites, files, clipboard or tab content.</p>
+
+      <h2>5. Retention and deletion</h2>
+      <ul>
+        <li>Local values remain in browser extension storage until you remove the extension or clear browser data.</li>
+        <li>Exported ZIP files remain in your Downloads folder, under your control.</li>
+        <li>We hold no copy of your notes or exports, so there is nothing for us to delete.</li>
+      </ul>
+
+      <h2>6. Children</h2>
+      <p>The Service is not directed to children under 16, and we do not knowingly collect their personal information.</p>
+
+      <h2>7. International transfers</h2>
+      <p>We collect no data, so we transfer none. ClovaNote API requests occur directly between your browser and NAVER's service; payments are governed by Polar's privacy policy.</p>
+
+      <h2>8. Safety and your choices</h2>
+      <ul>
+        <li>Requests are spaced 1.2–2.6 seconds apart with random jitter; at most 50 notes per run and 100 notes per day.</li>
+        <li>The export stops immediately on rate limits (429), protection/CAPTCHA signals or an expired login.</li>
+        <li>You can remove the extension or clear its storage at any time.</li>
+      </ul>
+
+      <h2>9. No affiliation</h2>
+      <p>This extension is an <b>unofficial, independent tool</b> and is not affiliated with, sponsored by, or approved by NAVER Corp. or CLOVA Note. NAVER and CLOVA Note are trademarks of their respective owners. The extension replays the internal requests used by the ClovaNote web app with your own logged-in session and may stop working if the service changes.</p>
+
+      <h2>10. Changes</h2>
+      <p>If this policy changes, we will post the updated policy and effective date on this page and note significant changes in the extension update notes.</p>
+
+      <div class="disclaimer">
+        <b>Summary:</b> The extension reads your own notes and builds files locally on your computer. Your notes are never uploaded anywhere, and your login credentials are never requested.
+      </div>
+      <p class="meta">Last updated: 2026-12-18 · Effective: 2026-12-18 · 한국어: <a href="privacy.html">개인정보처리방침</a></p>
+    </main>
+
+    <footer class="site">
+      <span>© 2026 Seed Lab — Meeting Notes Bulk Export</span>
+      <span><a href="index.html">Product</a> · <a href="mailto:bbaco0623@gmail.com">Contact</a></span>
+    </footer>
+  </div>
+</body>
+</html>
