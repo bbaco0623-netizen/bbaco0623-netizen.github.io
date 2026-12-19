@@ -1,4 +1,4 @@
-# 새싹랩 — 생활·금융 계산기와 가이드 (https://bbaco0623-netizen.github.io/)
+# 새싹랩 — 생활·금융 계산기와 가이드 (https://seedworks.kr/)
 # 모든 검색엔진의 수집을 허용합니다.
 
 User-agent: *
@@ -13,4 +13,5 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://bbaco0623-netizen.github.io/sitemap.xml
+Sitemap: https://seedworks.kr/sitemap.xml
+Sitemap: https://seedworks.kr/lotto-calc/sitemap.xml

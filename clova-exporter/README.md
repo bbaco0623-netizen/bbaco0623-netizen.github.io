@@ -11,9 +11,9 @@
 
 ## 공개 URL (모두 HTTP 200 확인, 2026-12-18)
 
-- 한국어 방침: https://bbaco0623-netizen.github.io/clova-exporter/privacy.html
-- English policy: https://bbaco0623-netizen.github.io/clova-exporter/privacy_en.html
-- 랜딩: https://bbaco0623-netizen.github.io/clova-exporter/
+- 한국어 방침: https://seedworks.kr/clova-exporter/privacy.html
+- English policy: https://seedworks.kr/clova-exporter/privacy_en.html
+- 랜딩: https://seedworks.kr/clova-exporter/
 
 ## 수정·재배포 방법
 
