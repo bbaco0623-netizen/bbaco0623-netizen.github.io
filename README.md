@@ -43,7 +43,7 @@
 - **기준값(요율·금액)** — 숫자는 `index.html`의 “2026년, 숫자로 먼저 확인할 것” 표와 각 가이드 표에 들어 있습니다. 법령·고시가 바뀌면 **표 → 가이드 본문 → 계산기(`lotto-calc`)** 순서로 함께 고쳐야 숫자가 어긋나지 않습니다.
 - **문의 이메일** — `about.html`, `privacy.html`, `terms.html` 끝의 작은 `<script>` 안 `u = ['bbaco0623','gmail','com']` 배열만 바꾸면 됩니다(주소를 그대로 두지 않아 스팸 수집을 줄이는 방식).
 - **새 가이드 추가** — `guides/` 안에 파일을 만들고, `guides/index.html` 목록과 `sitemap.xml`에 URL을 추가합니다.
-- **14호 Pro 결제 링크** — `index.html`의 `#clovanote-backup` 섹션과 `clova-exporter/index.html` 요금 카드의 `#polar-checkout`에 Polar 체크아웃 링크(`https://buy.polar.sh/polar_cl_d5VVSOmByLd0T6mYmBHUghUWXWMy1rSeaSaQ13mbjN0`, 상품 `Clova Exporter Pro` ₩4,900 단건 결제)가 연결되어 있습니다(2026-12-19, Polar Account Review 승인 완료). 링크를 바꾸려면 두 파일의 같은 `href`만 고치면 됩니다. Chrome 웹 스토어 공개 후에는 설치 버튼 주석을 풀면 됩니다.
+- **14호 Pro 결제 링크** — `index.html`의 `#clovanote-backup` 섹션과 `clova-exporter/index.html` 요금 카드의 `#polar-checkout`에 Polar 체크아웃 링크(`https://buy.polar.sh/polar_cl_d5VVSOmByLd0T6mYmBHUghUWXWMy1rSeaSaQ13mbjN0`, 상품 `Clova Exporter Pro` ₩4,900 단건 결제)가 연결되어 있습니다(2026-12-19, Polar Account Review 승인 완료). 링크를 바꾸려면 두 파일의 같은 `href`만 고치면 됩니다. 14호는 Chrome 웹 스토어에 공개되어 `index.html`의 `#clovanote-backup`과 `clova-exporter/index.html` 히어로에 설치 버튼(`https://chromewebstore.google.com/detail/jndhlceabpgjbildanhmcmjgbjjfgcen`)이 활성화되어 있습니다(2026-12-20, v1.0.1 Polar 연동 버전 검토 제출).
 - **네이버 개인 광고주 표기** — 메인 페이지를 포함한 모든 페이지 푸터의 `p.biz`에 운영자(성명·연락처·이메일)가 표시되어 있습니다. 광고주 정보와 일치하게 유지하세요.
 
 ---
