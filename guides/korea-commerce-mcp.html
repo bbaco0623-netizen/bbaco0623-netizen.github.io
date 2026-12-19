@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google AdSense (사이트 소유권 확인 · 자동 광고) -->
+<meta name="google-adsense-account" content="ca-pub-2560972797723654">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2560972797723654" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법 — 도매꾹 상품 검색 &amp; 무신사 트렌드 레이더 | 새싹랩</title>
+<meta name="description" content="도매꾹 공개 상품 검색(1호)과 무신사 랭킹 트렌드 레이더(2호) Apify Actor·MCP를 Claude·Cursor·n8n·REST에서 복붙으로 연결하는 한국어 가이드. 지금 둘 다 무료로 실행할 수 있습니다.">
+<meta name="keywords" content="도매꾹 API, 무신사 API, 무신사 랭킹, MCP, Apify, n8n, Claude MCP, Cursor MCP, 한국 커머스 데이터, 도매꾹 상품 검색, 무신사 트렌드">
+<meta name="author" content="새싹랩 (새싹 컴퍼니)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d2036">
+<link rel="canonical" href="https://seedworks.kr/guides/korea-commerce-mcp.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="새싹랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법 — 도매꾹 상품 검색 &amp; 무신사 트렌드 레이더">
+<meta property="og:description" content="도매꾹·무신사 Apify Actor·MCP를 복붙으로 연결하는 한국어 가이드. 둘 다 현재 무료.">
+<meta property="og:url" content="https://seedworks.kr/guides/korea-commerce-mcp.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법">
+<meta name="twitter:description" content="도매꾹 상품 검색 &amp; 무신사 트렌드 레이더 Apify Actor·MCP 연동 가이드.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d2036'/%3E%3Cpath d='M32 50V26' stroke='%2377d3a9' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c-9 0-14-5-14-12 9 0 14 5 14 12z' fill='%233cc29a'/%3E%3Cpath d='M32 34c9 0 14-5 14-12-9 0-14 5-14 12z' fill='%23ffc247'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법 — 도매꾹 상품 검색 & 무신사 트렌드 레이더",
+      "description": "도매꾹 공개 상품 검색(1호)과 무신사 랭킹 트렌드 레이더(2호) Apify Actor·MCP를 Claude·Cursor·n8n·REST에서 연결하는 한국어 가이드.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": { "@type": "Organization", "name": "새싹랩" },
+      "publisher": { "@type": "Organization", "name": "새싹랩" },
+      "mainEntityOfPage": "https://seedworks.kr/guides/korea-commerce-mcp.html",
+      "about": ["도매꾹", "무신사", "Apify", "MCP", "AI 자동화"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "새싹랩", "item": "https://seedworks.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://seedworks.kr/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "한국 커머스 API·MCP 연동 가이드", "item": "https://seedworks.kr/guides/korea-commerce-mcp.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "두 도구는 정말 무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 12월 19일 기준 두 Actor 모두 액터 유료화(모네타이제이션)가 설정되지 않은 FREE 상태라 건당 과금이 없습니다. Apify 계정과 Apify 플랫폼 사용량 요금은 적용됩니다. 이후 가격 모델이 바뀌면 각 Apify Store 페이지의 Pricing 탭이 기준입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "Apify 계정이 꼭 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. REST 호출과 Apify MCP 서버 모두 Apify 계정의 API 토큰이나 OAuth 로그인이 필요합니다. 계정은 무료로 만들 수 있고, 토큰은 Console의 Settings → API tokens에서 발급합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "로그인이나 쿠키 없이도 동작하나요? 개인정보는 수집하지 않나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "두 도구 모두 로그인·쿠키 없이 공개된 데이터만 읽습니다. 도매꾹은 비로그인 공개 검색 페이지, 무신사는 api.musinsa.com 공개 랭킹 JSON API만 호출합니다. 리뷰 텍스트, 작성자, 구매자 정보 같은 개인정보는 수집하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "무신사 순위 변동(Rising Radar)은 언제부터 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "같은 mode와 필터로 두 번째 실행할 때부터입니다. 첫 실행에서는 직전 스냅샷이 없어 previousRank·rankChange·isNewEntry·priceChangePct 같은 변동 필드가 null로 나오고, 다음 실행에서 직전 스냅샷과 비교한 값이 채워집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "수집한 데이터를 상업적으로 이용해도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "두 도구 모두 시장과 무관한 비공식 도구이며, 데이터 이용 조건은 각 시장의 약관을 따릅니다. 특히 무신사 통합약관은 사전 협의 없는 자동화 수집과 영리 목적 이용을 제한하고 있으므로 상업적으로 이용하기 전에 약관을 확인하고 필요하면 법률 검토를 받으세요. 가격·재고는 조회 시점의 공개 값이며 실제 거래 전에는 상품 원문 페이지에서 확인해야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">🌱</span>
+      <span class="txt">새싹랩<small>SEED LAB · FREE TOOLS</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="/#calculators">계산기</a>
+      <a href="/#korea-commerce">API·MCP</a>
+      <a href="/guides/" class="is-here">가이드</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap narrow">
+    <article class="article">
+
+      <header class="article-head">
+        <div class="kicker">가이드 05 · 개발자 도구</div>
+        <h1>한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법</h1>
+        <div class="meta">새싹랩 편집 · 2026년 12월 19일 · 읽는 시간 약 10분</div>
+        <p class="lede">한국 시장의 상품·랭킹 데이터를 AI 에이전트와 자동화 도구에서 바로 쓰도록 만든 <b>Apify Actor 2종</b>이 있습니다. 도매꾹 공개 상품 검색(<b>1호</b>)과 무신사 랭킹 트렌드 레이더(<b>2호</b>)입니다. 이 글에서는 무엇을 돌려주는지, 그리고 Claude·Cursor·n8n·REST에서 어떻게 붙이는지를 복사해 붙여 넣을 수 있는 설정과 함께 정리합니다.</p>
+      </header>
+
+      <nav class="toc" aria-label="목차">
+        <b>목차</b>
+        <ol>
+          <li><a href="#overview">두 도구 한눈에 보기</a></li>
+          <li><a href="#domeggook">1호 · 도매꾹 상품 검색 API·MCP</a></li>
+          <li><a href="#musinsa">2호 · 무신사 K-Fashion Trend Radar</a></li>
+          <li><a href="#prepare">준비물 — Apify 계정과 API 토큰</a></li>
+          <li><a href="#rest">REST로 원샷 호출하기 (curl · Python)</a></li>
+          <li><a href="#mcp">Claude · Cursor에서 MCP로 붙이기</a></li>
+          <li><a href="#n8n">n8n에서 자동화하기</a></li>
+          <li><a href="#notes">요금·수집 범위·주의사항</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="overview">1. 두 도구 한눈에 보기</h2>
+      <p>둘 다 <b>Apify</b>에서 호스팅되는 Actor(클라우드에서 실행되는 수집 도구)이고, Apify의 MCP 서버를 통해 AI 도구의 <b>MCP 도구</b>로도 그대로 노출됩니다. 별도 서버를 빌리거나 코드를 내려받을 필요가 없습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>한국 커머스 API·MCP 2종 (2026-12-19 기준)</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">1호 · 도매꾹 상품 검색</th><th scope="col">2호 · 무신사 트렌드 레이더</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>이름</b></td>
+              <td>Korea Wholesale Product Search — Domeggook (도매꾹) API &amp; MCP</td>
+              <td>K-Fashion Trend Radar — Musinsa Rankings (상품·브랜드·검색어) API &amp; MCP</td>
+            </tr>
+            <tr>
+              <td><b>무엇을</b></td>
+              <td>도매꾹 <b>비로그인 공개 검색 결과</b>를 상품 1건 = 1행으로: 상품명, 원화 가격, 최소주문수량, 배송비, 판매사, 배지, 상품 링크 등</td>
+              <td>무신사 <b>공개 랭킹 JSON API</b>에서 상품 Top 101 · 브랜드 Top 200 · 검색어 Top 200을 하나의 스키마로. 직전 스냅샷 대비 순위 변동(<b>Rising Radar</b>) 포함</td>
+            </tr>
+            <tr>
+              <td><b>입력</b></td>
+              <td>검색어(<code>keyword</code>) 또는 카테고리 코드, 가격·수량 범위, 정렬, 최대 건수·페이지</td>
+              <td>모드 6종(상품·브랜드·검색어 랭킹, 통합, 검색, 카테고리), 성별·연령대·주기·카테고리 필터, 검색어</td>
+            </tr>
+            <tr>
+              <td><b>Apify Store</b></td>
+              <td><a href="https://apify.com/seedlabs/korea-wholesale-product-search" target="_blank" rel="noopener">apify.com/seedlabs/korea-wholesale-product-search</a></td>
+              <td><a href="https://apify.com/seedlabs/korea-fashion-trend-radar" target="_blank" rel="noopener">apify.com/seedlabs/korea-fashion-trend-radar</a></td>
+            </tr>
+            <tr>
+              <td><b>요금</b></td>
+              <td><b>무료</b> (액터 유료화 미설정)</td>
+              <td><b>무료</b> (액터 유료화 미설정)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout ok">
+        <p><b>지금은 둘 다 무료로 실행됩니다.</b> 두 Actor 모두 건당 과금(모네타이제이션)이 설정되지 않은 FREE 상태입니다. Apify 계정과 Apify 플랫폼 사용량 요금은 적용됩니다. 이후 가격 모델이 바뀌면 각 Apify Store 페이지의 Pricing 탭이 기준입니다.</p>
+      </div>
+      <p>영문 중심의 연동 예시와 실제 샘플 출력 JSON은 GitHub 공개 레포에 모아 두었습니다: <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools" target="_blank" rel="noopener">github.com/bbaco0623-netizen/korea-commerce-mcp-tools</a></p>
+
+      <h2 id="domeggook">2. 1호 · 도매꾹 상품 검색 API·MCP</h2>
+      <p>도매꾹(Domeggook / G&amp;G Commerce)은 국내 B2B 도매 시장입니다. 이 Actor는 <b>비로그인 공개 검색 결과 페이지</b>만 읽어 다음 필드를 돌려줍니다.</p>
+      <ul>
+        <li><b>상품</b>: <code>itemId</code>, <code>title</code>(한글 상품명), <code>url</code>, <code>imageUrl</code></li>
+        <li><b>가격</b>: <code>price</code>(원화), <code>priceIsFrom</code>(“최저 N원~” 여부), <code>lowestPrice</code>, <code>originalPrice</code>, <code>discountPercent</code>, <code>optionPrice</code></li>
+        <li><b>거래 조건</b>: <code>minOrderQty</code>(최소주문수량), <code>shipping</code>, <code>shippingFeeFrom</code>, <code>badges</code>(주문수량별할인·흥정가능 등), <code>businessOnly</code></li>
+        <li><b>판매사</b>: <code>sellerName</code>, <code>sellerId</code>, <code>sellerGrade</code>, <code>fastDelivery</code></li>
+        <li><b>메타</b>: <code>section</code>(기본등록·포토포커스·프리미엄·우대등록), <code>isFeatured</code>, <code>page</code>, <code>query</code>, <code>category</code>, <code>scrapedAt</code>, <code>source</code></li>
+      </ul>
+      <p>주요 입력값은 이렇습니다. 전체 표는 <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools#tool-1--domeggook-wholesale-product-search" target="_blank" rel="noopener">GitHub README</a>에 있습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>도매꾹 Actor 입력 예시와 필드</caption>
+          <thead><tr><th scope="col">필드</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead>
+          <tbody>
+            <tr><td><code>keyword</code></td><td>—</td><td>한글·영문 상품명 검색. <code>category</code>가 있으면 생략 가능</td></tr>
+            <tr><td><code>category</code></td><td>—</td><td>도매꾹 카테고리 코드 (예 <code>14_10_00_00_00</code> 수영)</td></tr>
+            <tr><td><code>sort</code></td><td><code>ranking</code></td><td><code>ranking</code> · <code>newSupplier</code> · <code>recent</code> · <code>popular</code> · <code>priceAsc</code> · <code>priceDesc</code> · <code>minQtyAsc</code> · <code>minQtyDesc</code></td></tr>
+            <tr><td><code>minPrice</code> / <code>maxPrice</code></td><td>—</td><td>원화 단가 범위</td></tr>
+            <tr><td><code>maxItems</code> / <code>maxPages</code></td><td>20 / 3</td><td>1~200건 / 1~10페이지 (1페이지 = 20개)</td></tr>
+            <tr><td><code>fastDelivery</code> 등</td><td>false</td><td><code>fastDelivery</code> · <code>premiumSupplier</code> · <code>bestPriceCertified</code> 판매사 필터</td></tr>
+            <tr><td><code>delaySecs</code></td><td>1.5</td><td>페이지 요청 사이 최소 지연(초, 0.5~10)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>입력 예시:</p>
+      <pre class="codeblock"><code>{ "keyword": "보온병", "sort": "priceAsc", "minPrice": 1000, "maxPrice": 10000, "maxItems": 20, "maxPages": 1 }</code></pre>
+      <p>출력 예시(실제 실행 결과의 한 행):</p>
+      <pre class="codeblock"><code>{
+  "itemId": "50666129",
+  "title": "[CU] 손잡이 스텐 텀블러 350ml 500ml 진공 미니 물병 스테인레스 보냉 보온병 판촉물 사은품 각인 인쇄",
+  "url": "https://www.domeggook.com/50666129",
+  "price": 5900,
+  "priceIsFrom": true,
+  "lowestPrice": 5700,
+  "originalPrice": 6900,
+  "discountPercent": 14,
+  "shipping": "주문시결제 3,000원~",
+  "shippingFeeFrom": 3000,
+  "badges": ["주문수량별할인", "흥정가능"],
+  "sellerName": "씨앤유글로벌",
+  "sellerGrade": 1,
+  "fastDelivery": true,
+  "section": "기본등록",
+  "query": "보온병",
+  "source": "domeggook.com"
+}</code></pre>
+      <div class="callout warn">
+        <p><b>비공식 도구입니다.</b> 도매꾹과 제휴·후원·승인 관계가 없으며, 공개 검색 페이지만 읽습니다. 검색 결과의 가격은 옵션에 따라 달라지는 “최저가~”이거나 즉시할인 전 가격일 수 있으니, 실제 발주 전에는 상품 원문 페이지에서 가격·조건을 확인하세요.</p>
+      </div>
+
+      <h2 id="musinsa">3. 2호 · 무신사 K-Fashion Trend Radar</h2>
+      <p>무신사(MUSINSA)의 공개 랭킹 JSON API(<code>api.musinsa.com</code>)만 호출해 <b>상품·브랜드·검색어</b> 세 가지 랭킹을 하나의 정규화된 스키마로 돌려줍니다. <code>www.musinsa.com</code> HTML은 크롤링하지 않습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>무신사 Actor의 6가지 모드</caption>
+          <thead><tr><th scope="col"><code>mode</code></th><th scope="col">돌려주는 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>product_ranking</code> (기본)</td><td>상품 Top 101 — 순위, 브랜드, 상품명, 원화 가격·할인율, 라벨(급상승·판매 N개), 실시간 조회·구매 표시, 상품 링크</td></tr>
+            <tr><td><code>brand_ranking</code></td><td>브랜드 Top 200 — 순위, 브랜드 슬러그·링크, <code>fluctuation</code>, 대표 상품</td></tr>
+            <tr><td><code>keyword_ranking</code></td><td>인기 검색어 Top 200 — 순위, 검색어, 변동, 검색 링크</td></tr>
+            <tr><td><code>all_rankings</code></td><td>세 보드를 한 번에 (보드당 최대 100행, 실행당 300행)</td></tr>
+            <tr><td><code>search</code></td><td>키워드 상품 검색 — <code>keyword</code> 필수, 페이지당 60개</td></tr>
+            <tr><td><code>category</code></td><td>카테고리 상품 목록 — <code>category</code> 필수</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>필터로 <code>gender</code>(<code>A</code> 전체 · <code>M</code> 남성 · <code>F</code> 여성), <code>ageBand</code>(<code>AGE_BAND_ALL</code> · <code>AGE_BAND_20</code> · <code>AGE_BAND_25</code> · <code>AGE_BAND_30</code> · <code>AGE_BAND_35</code> · <code>AGE_BAND_40</code> · <code>AGE_BAND_MINOR</code>), <code>period</code>(<code>REALTIME</code> · <code>DAILY</code> · <code>WEEKLY</code> · <code>MONTHLY</code>), <code>category</code>(<code>000</code> 전체 · <code>001</code> 상의 · <code>002</code> 아우터 · <code>003</code> 바지 · <code>100</code> 원피스/스커트 · <code>103</code> 신발 · <code>004</code> 가방 · <code>104</code> 뷰티 등)를 고를 수 있습니다.</p>
+      <p>입력 예시:</p>
+      <pre class="codeblock"><code>{ "mode": "all_rankings", "maxItems": 100, "compareWithPrevious": true }
+{ "mode": "brand_ranking", "gender": "F", "period": "WEEKLY", "category": "001", "maxItems": 200 }
+{ "mode": "search", "keyword": "선크림", "maxItems": 30, "maxPages": 1 }</code></pre>
+      <p>출력 예시(상품·브랜드·검색어 각 한 행):</p>
+      <pre class="codeblock"><code>{
+  "type": "product", "board": "product_ranking", "rank": 1,
+  "productId": "7491550", "productName": "아톰 SV 후디 남성 - BLACK / AJQFM09902",
+  "brandName": "아크테릭스", "brandSlug": "arcteryx",
+  "discountRatio": 5, "finalPrice": 541500, "currency": "KRW",
+  "labels": ["급상승"], "isRising": true,
+  "liveStats": { "viewingCount": 677, "buyingCount": 237 },
+  "url": "https://www.musinsa.com/products/7491550",
+  "previousRank": null, "rankChange": null, "isNewEntry": null, "priceChangePct": null
+}
+{ "type": "brand", "rank": 1, "brandName": "아크테릭스", "brandSlug": "arcteryx",
+  "brandUrl": "https://www.musinsa.com/brand/arcteryx", "fluctuation": "NONE",
+  "topProductIds": ["7491550", "7223518", "7223515"] }
+{ "type": "keyword", "rank": 1, "keyword": "패딩", "fluctuation": "NONE",
+  "searchUrl": "https://www.musinsa.com/search/goods?keyword=%ED%8C%A8%EB%94%A9" }</code></pre>
+      <h3>Rising Radar — 직전 스냅샷과 비교한 순위 변동</h3>
+      <p><code>compareWithPrevious</code>가 <code>true</code>(기본값)이면 Actor가 보드 스냅샷을 명명 KV 스토어 <code>musinsa-trend-history</code>에 저장하고, <b>같은 모드·필터로 다시 실행했을 때</b> 다음 필드를 채웁니다.</p>
+      <ul>
+        <li>상품: <code>previousRank</code>, <code>rankChange</code>(<code>previousRank - rank</code>, 양수면 상승), <code>isNewEntry</code>, <code>priceChangePct</code></li>
+        <li>브랜드: <code>previousRank</code>, <code>rankChange</code>, <code>isNewEntry</code> (무신사 자체 <code>fluctuation</code>도 포함)</li>
+        <li>검색어: <code>previousRank</code>, <code>rankChange</code>, <code>isNewKeyword</code></li>
+      </ul>
+      <p>첫 실행에서는 비교할 직전 스냅샷이 없어 변동 필드가 <code>null</code>입니다. 하루나 일주일 간격으로 다시 실행하면 순위가 오른 상품·새로 진입한 브랜드·새 검색어가 숫자로 드러납니다.</p>
+      <div class="callout warn">
+        <p><b>무신사 데이터 이용에 관한 주의.</b> 이 도구는 무신사와 무관한 비공식 도구이며, 공개 랭킹·가격·브랜드명·검색어만 다루고 <b>리뷰·작성자·개인정보는 수집하지 않습니다</b>. 다만 무신사 통합약관은 사전 협의 없는 자동화 수집과 영리 목적 이용을 제한하고 있으므로, 상업적으로 이용하기 전에 약관을 확인하고 필요하면 법률 검토를 받으세요. 가격은 조회 시점의 공개 값입니다.</p>
+      </div>
+
+      <h2 id="prepare">4. 준비물 — Apify 계정과 API 토큰</h2>
+      <ol>
+        <li><b>Apify 계정</b> — <a href="https://console.apify.com/sign-up" target="_blank" rel="noopener">console.apify.com</a>에서 무료로 만듭니다.</li>
+        <li><b>API 토큰</b> — Console → <b>Settings → API tokens</b>(<a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">console.apify.com/settings/integrations</a>)에서 발급합니다.</li>
+        <li>토큰은 비밀번호처럼 다루고, GitHub·블로그·채팅에 그대로 올리지 마세요. 아래 예시의 <code>$APIFY_TOKEN</code> / <code>YOUR_APIFY_TOKEN</code> 자리에만 넣습니다.</li>
+      </ol>
+      <p>REST 호출과 원격 MCP는 설치할 프로그램이 없습니다. Claude Desktop에서 로컬 stdio MCP를 쓰는 경우에만 Node.js 22 이상이 필요합니다.</p>
+
+      <h2 id="rest">5. REST로 원샷 호출하기 (curl · Python)</h2>
+      <p>가장 빠른 확인 방법은 Apify의 <b>동기 실행 + 데이터셋 반환</b> 엔드포인트 <code>run-sync-get-dataset-items</code>입니다. 입력 JSON을 보내면 결과 행이 JSON 배열로 바로 돌아옵니다(최대 300초).</p>
+      <h3>1호 · 도매꾹</h3>
+      <pre class="codeblock"><code>export APIFY_TOKEN="apify_api_..."
+
+curl -sS -X POST \
+  "https://api.apify.com/v2/acts/seedlabs~korea-wholesale-product-search/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"keyword":"보온병","sort":"priceAsc","minPrice":1000,"maxPrice":10000,"maxItems":20,"maxPages":1}'</code></pre>
+      <h3>2호 · 무신사</h3>
+      <pre class="codeblock"><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/seedlabs~korea-fashion-trend-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"all_rankings","maxItems":10,"compareWithPrevious":true}'</code></pre>
+      <p>Actor 이름 <code>seedlabs~korea-wholesale-product-search</code> 대신 Actor ID <code>lZuZI38p2HAfoAPQl</code>을 써도 되고, 무신사 Actor도 이름 대신 Actor ID <code>2tAxp56R9mu4DBgJY</code>를 써도 됩니다. 위 두 예시는 2026년 12월 19일 실제 호출로 동작을 확인했습니다.</p>
+      <h3>Python 예시</h3>
+      <p>표준 라이브러리만 쓰는 실행 스크립트가 GitHub에 있습니다: <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools/blob/main/examples/python/run_actor.py" target="_blank" rel="noopener">examples/python/run_actor.py</a>. 직접 짧게 쓰면 이렇습니다.</p>
+      <pre class="codeblock"><code>import os, requests
+
+r = requests.post(
+    "https://api.apify.com/v2/acts/seedlabs~korea-wholesale-product-search/run-sync-get-dataset-items",
+    params={"token": os.environ["APIFY_TOKEN"]},
+    json={"keyword": "보온병", "maxItems": 20, "maxPages": 1},
+    timeout=120,
+)
+items = r.json()          # 상품 dict의 배열
+print(len(items), items[0]["title"], items[0]["price"])</code></pre>
+      <h3>비동기 실행(많은 양)</h3>
+      <p>페이지를 여러 장 모으거나 오래 걸리는 실행은 비동기 엔드포인트로 시작합니다.</p>
+      <pre class="codeblock"><code># 1) 실행 시작 → 응답의 run.defaultDatasetId 저장
+curl -sS -X POST "https://api.apify.com/v2/acts/seedlabs~korea-wholesale-product-search/runs?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" -d '{"keyword":"보온병","maxItems":200,"maxPages":10}'
+
+# 2) 실행 상태 확인
+curl -sS "https://api.apify.com/v2/actor-runs/&lt;RUN_ID&gt;?token=$APIFY_TOKEN"
+
+# 3) 데이터셋 아이템 받기
+curl -sS "https://api.apify.com/v2/datasets/&lt;DATASET_ID&gt;/items?token=$APIFY_TOKEN&amp;format=json&amp;clean=true"</code></pre>
+
+      <h2 id="mcp">6. Claude · Cursor에서 MCP로 붙이기</h2>
+      <p>두 Actor 모두 Apify가 호스팅하는 Actor라서, <b>Apify MCP 서버</b>에 추가하면 각각 하나의 MCP 도구로 노출됩니다. 로컬 코드나 스크래퍼는 필요 없습니다.</p>
+      <p><b>두 도구를 한꺼번에 붙이는 MCP 주소:</b></p>
+      <pre class="codeblock"><code>https://mcp.apify.com?tools=seedlabs/korea-wholesale-product-search,seedlabs/korea-fashion-trend-radar</code></pre>
+      <ul>
+        <li>도구 이름: <code>seedlabs--korea-wholesale-product-search</code>, <code>seedlabs--korea-fashion-trend-radar</code></li>
+        <li>하나만 쓰려면 <code>?tools=seedlabs/korea-wholesale-product-search</code> 또는 <code>?tools=seedlabs/korea-fashion-trend-radar</code></li>
+        <li>인증: 첫 연결 시 OAuth(권장) 또는 헤더 <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code></li>
+        <li>참고: <a href="https://docs.apify.com/platform/integrations/mcp" target="_blank" rel="noopener">Apify MCP 문서</a></li>
+      </ul>
+
+      <h3>Claude (claude.ai · Claude Desktop)</h3>
+      <p>Claude는 <b>커스텀 커넥터</b>로 원격 MCP를 붙입니다.</p>
+      <ol>
+        <li>Claude → <b>Settings → Connectors → Add custom connector</b></li>
+        <li>Name: <code>Korea Commerce (Apify)</code></li>
+        <li>Remote MCP server URL: 위의 <code>https://mcp.apify.com?tools=...</code> 주소</li>
+        <li><b>Add → Connect</b> → 열린 브라우저에서 Apify 로그인(OAuth) 후 승인</li>
+      </ol>
+      <p>대화에서 이렇게 요청해 보세요.</p>
+      <pre class="codeblock"><code>Search Domeggook wholesale products for "보온병", max 5 results.
+Show the top 10 Musinsa brands for women, weekly.</code></pre>
+      <p>Claude Desktop에서 로컬 stdio MCP 서버로 붙이는 설정 파일(<code>claude_desktop_config.json</code>)은 아래와 같습니다. Node.js 22 이상에서 <code>npx</code>를 써야 합니다.</p>
+      <pre class="codeblock"><code>{
+  "mcpServers": {
+    "korea-commerce": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools",
+               "seedlabs/korea-wholesale-product-search,seedlabs/korea-fashion-trend-radar"],
+      "env": { "APIFY_TOKEN": "YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+
+      <h3>Cursor (및 기타 코딩 에이전트)</h3>
+      <p>프로젝트의 <code>.cursor/mcp.json</code>에 아래를 넣고 <code>YOUR_APIFY_TOKEN</code>만 바꿉니다. GitHub 레포에도 같은 파일이 있습니다: <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools/blob/main/examples/cursor/mcp.json" target="_blank" rel="noopener">examples/cursor/mcp.json</a></p>
+      <pre class="codeblock"><code>{
+  "mcpServers": {
+    "korea-commerce": {
+      "url": "https://mcp.apify.com?tools=seedlabs/korea-wholesale-product-search,seedlabs/korea-fashion-trend-radar",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+      <p>Apify CLI가 설치돼 있다면 <code>apify mcp install cursor</code>로 설정을 자동으로 만들 수도 있습니다. OAuth를 지원하는 클라이언트(Claude Code, VS Code 등)라면 <code>headers</code>를 빼고 첫 연결 때 브라우저 로그인만 하면 됩니다.</p>
+
+      <h2 id="n8n">7. n8n에서 자동화하기</h2>
+      <p>n8n에서는 세 가지 방법 중 편한 것을 고르세요.</p>
+      <ol>
+        <li><b>Apify 커뮤니티 노드</b> — <b>Settings → Community Nodes → Install</b>에서 <code>@apify/n8n-nodes-apify</code> 설치 → Apify API 자격 증명에 토큰 입력 → <b>Apify → Actors → Run Actor and get dataset</b> 노드에서 Actor 이름(<code>seedlabs/korea-wholesale-product-search</code> 또는 <code>seedlabs/korea-fashion-trend-radar</code>)과 입력 JSON을 지정합니다.</li>
+        <li><b>HTTP Request 노드</b> — <code>POST</code>로 <code>https://api.apify.com/v2/acts/seedlabs~korea-wholesale-product-search/run-sync-get-dataset-items?token=...</code>에 입력 JSON을 본문으로 보냅니다.</li>
+        <li><b>AI Agent + MCP Client Tool 노드</b> — 서버 URL에 위의 MCP 주소, 인증 헤더에 <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code>를 넣습니다(기본 타임아웃 60초, 1페이지 실행은 보통 몇 초).</li>
+      </ol>
+      <p>정기 실행은 <b>Schedule Trigger</b>로 붙입니다. 무신사 Rising Radar의 순위 변동은 직전 실행 스냅샷과 비교하므로 같은 모드·필터로 하루 또는 일주일 간격으로 돌릴 때 가장 잘 보입니다. 더 자세한 설정은 <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools/blob/main/examples/n8n/README.md" target="_blank" rel="noopener">GitHub의 n8n 안내</a>를 보세요.</p>
+
+      <h2 id="notes">8. 요금·수집 범위·주의사항</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>두 도구의 수집 범위와 예의 장치</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">1호 도매꾹</th><th scope="col">2호 무신사</th></tr></thead>
+          <tbody>
+            <tr><td>읽는 곳</td><td>비로그인 공개 검색 결과 페이지</td><td><code>api.musinsa.com</code> 공개 랭킹 JSON API만 (HTML 페이지는 호출하지 않음)</td></tr>
+            <tr><td>로그인·쿠키·개인정보</td><td>없음</td><td>없음 · 리뷰·작성자 정보도 수집하지 않음</td></tr>
+            <tr><td>요청 예의</td><td>요청 간 기본 1.5초 지연, 쿼리당 최대 10페이지·실행당 200건</td><td>요청 간 기본 1.5초 지연, 실행당 최대 300행, 403/429 응답 시 즉시 중단</td></tr>
+            <tr><td>요금</td><td colspan="2"><b>현재 둘 다 무료</b> — 액터 유료화 미설정, Apify 플랫폼 사용량 요금만 적용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>비공식 도구</b> — 두 도구 모두 각 시장과 제휴·후원·승인 관계가 없는 독립 도구입니다.</li>
+        <li><b>가격·순위는 시점의 값</b> — 공개 화면에 표시된 값을 조회 시점에 캡처한 것으로, 실제 거래·발주 전에는 상품 원문 페이지가 기준입니다.</li>
+        <li><b>약관</b> — 데이터를 상업적으로 이용하기 전에 각 시장의 약관을 확인하세요. 특히 무신사 통합약관은 사전 협의 없는 자동화 수집과 영리 목적 이용을 제한하고 있습니다.</li>
+        <li><b>구조 변경 가능성</b> — 시장의 페이지 구조나 API 응답 형식이 바뀌면 결과가 달라질 수 있습니다.</li>
+      </ul>
+
+      <h2 id="faq">9. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>두 도구는 정말 무료인가요?</summary>
+          <p>네. 2026년 12월 19일 기준 두 Actor 모두 액터 유료화(모네타이제이션)가 설정되지 않은 FREE 상태라 건당 과금이 없습니다. Apify 계정과 Apify 플랫폼 사용량 요금은 적용됩니다. 이후 가격 모델이 바뀌면 각 Apify Store 페이지의 Pricing 탭이 기준입니다.</p>
+        </details>
+        <details>
+          <summary>Apify 계정이 꼭 필요한가요?</summary>
+          <p>네. REST 호출과 Apify MCP 서버 모두 Apify 계정의 API 토큰이나 OAuth 로그인이 필요합니다. 계정은 무료로 만들 수 있고, 토큰은 Console의 Settings → API tokens에서 발급합니다.</p>
+        </details>
+        <details>
+          <summary>로그인이나 쿠키 없이도 동작하나요? 개인정보는 수집하지 않나요?</summary>
+          <p>두 도구 모두 로그인·쿠키 없이 공개된 데이터만 읽습니다. 도매꾹은 비로그인 공개 검색 페이지, 무신사는 api.musinsa.com 공개 랭킹 JSON API만 호출합니다. 리뷰 텍스트, 작성자, 구매자 정보 같은 개인정보는 수집하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>무신사 순위 변동(Rising Radar)은 언제부터 나오나요?</summary>
+          <p>같은 mode와 필터로 두 번째 실행할 때부터입니다. 첫 실행에서는 직전 스냅샷이 없어 previousRank·rankChange·isNewEntry·priceChangePct 같은 변동 필드가 null로 나오고, 다음 실행에서 직전 스냅샷과 비교한 값이 채워집니다.</p>
+        </details>
+        <details>
+          <summary>수집한 데이터를 상업적으로 이용해도 되나요?</summary>
+          <p>두 도구 모두 시장과 무관한 비공식 도구이며, 데이터 이용 조건은 각 시장의 약관을 따릅니다. 특히 무신사 통합약관은 사전 협의 없는 자동화 수집과 영리 목적 이용을 제한하고 있으므로 상업적으로 이용하기 전에 약관을 확인하고 필요하면 법률 검토를 받으세요. 가격·재고는 조회 시점의 공개 값이며 실제 거래 전에는 상품 원문 페이지에서 확인해야 합니다.</p>
+        </details>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-solid" href="https://apify.com/seedlabs/korea-wholesale-product-search" target="_blank" rel="noopener">1호 도매꾹 Apify Store →</a>
+        <a class="btn btn-solid" href="https://apify.com/seedlabs/korea-fashion-trend-radar" target="_blank" rel="noopener">2호 무신사 Apify Store →</a>
+        <a class="btn btn-solid" href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools" target="_blank" rel="noopener">GitHub 예시 레포 →</a>
+      </div>
+
+      <hr>
+      <h3>참고 자료</h3>
+      <ul class="srcs">
+        <li>Apify Store — <a href="https://apify.com/seedlabs/korea-wholesale-product-search" target="_blank" rel="noopener">Korea Wholesale Product Search — Domeggook (도매꾹) API &amp; MCP</a> (Actor ID <code>lZuZI38p2HAfoAPQl</code>), 2026-12-19 확인</li>
+        <li>Apify Store — <a href="https://apify.com/seedlabs/korea-fashion-trend-radar" target="_blank" rel="noopener">K-Fashion Trend Radar — Musinsa Rankings API &amp; MCP</a> (Actor ID <code>2tAxp56R9mu4DBgJY</code>), 2026-12-19 확인</li>
+        <li>GitHub — <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools" target="_blank" rel="noopener">bbaco0623-netizen/korea-commerce-mcp-tools</a> (연동 예시·샘플 출력 JSON)</li>
+        <li>Apify Docs — <a href="https://docs.apify.com/platform/integrations/mcp" target="_blank" rel="noopener">Apify MCP server</a>, <a href="https://docs.apify.com/api/v2" target="_blank" rel="noopener">Apify API v2</a></li>
+        <li>각 Actor의 README에 적힌 수집 범위·요청 제한·약관 메모 (2026-12-18~19 기준)</li>
+      </ul>
+      <p class="disclaimer">이 글은 2026년 12월 19일 기준 공개된 Apify Store 페이지와 Actor 동작을 확인해 작성한 <b>참고 자료</b>입니다. 두 도구는 도매꾹·무신사와 무관한 비공식 도구이며, 요금·수집 범위·약관은 바뀔 수 있습니다. 실제 거래 전에는 각 시장의 원문 페이지와 약관을 확인하세요.</p>
+
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="fbrand">새싹랩 <small>SEED LAB</small></div></div>
+      <nav class="fnav" aria-label="바닥글 메뉴">
+        <a href="/">홈</a>
+        <a href="/guides/">가이드</a>
+        <a href="/about.html">소개·문의</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p>새싹랩은 1인 운영자와 AI가 함께 운영하는 생활·금융 도구 사이트입니다. 가이드는 참고용 자료이며 세무·법률 자문이 아닙니다.</p>
+    <p class="biz"><b>운영자</b> 박효순 · <b>연락처</b> <a href="tel:+821071750623">010-7175-0623</a> · <b>이메일</b> <a href="mailto:bbaco0623@gmail.com">bbaco0623@gmail.com</a> · 운영 새싹랩(Seed Lab)</p>
+  </div>
+</footer>
+
+</body>
+</html>

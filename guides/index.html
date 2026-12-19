@@ -6,9 +6,9 @@
 <meta name="google-adsense-account" content="ca-pub-2560972797723654">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2560972797723654" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>가이드 | 새싹랩 — 4대보험·연말정산·퇴직금·로또 세금</title>
-<meta name="description" content="2026년 기준 4대보험료와 실수령액 계산법, 연말정산 구조와 절세 우선순위, 퇴직금·실업급여 수급 조건, 로또 당첨금 과세 기준을 표와 예시로 정리한 가이드 모음입니다.">
-<meta name="keywords" content="4대보험 가이드, 실수령액 계산법, 연말정산 절세, 퇴직금 계산, 실업급여 수급 조건, 로또 세금">
+<title>가이드 | 새싹랩 — 4대보험·연말정산·퇴직금·로또 세금·커머스 API·MCP</title>
+<meta name="description" content="2026년 기준 4대보험료와 실수령액 계산법, 연말정산 구조와 절세 우선순위, 퇴직금·실업급여 수급 조건, 로또 당첨금 과세 기준과 도매꾹·무신사 Apify API·MCP 연동 가이드를 표와 예시로 정리한 가이드 모음입니다.">
+<meta name="keywords" content="4대보험 가이드, 실수령액 계산법, 연말정산 절세, 퇴직금 계산, 실업급여 수급 조건, 로또 세금, 도매꾹 API, 무신사 API, MCP, Apify">
 <meta name="author" content="새싹랩 (새싹 컴퍼니)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0d2036">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="새싹랩">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="가이드 | 새싹랩">
-<meta property="og:description" content="4대보험·실수령액, 연말정산, 퇴직금·실업급여, 로또 세금을 표와 예시로 정리했습니다.">
+<meta property="og:description" content="4대보험·실수령액, 연말정산, 퇴직금·실업급여, 로또 세금, 한국 커머스 API·MCP 연동을 표와 예시로 정리했습니다.">
 <meta property="og:url" content="https://seedworks.kr/guides/">
 <meta name="twitter:card" content="summary">
 
@@ -32,13 +32,14 @@
   "name": "새싹랩 가이드",
   "url": "https://seedworks.kr/guides/",
   "inLanguage": "ko",
-  "description": "4대보험·실수령액, 연말정산, 퇴직금·실업급여, 로또 당첨금 세금을 정리한 2026년 기준 가이드 모음입니다.",
+  "description": "4대보험·실수령액, 연말정산, 퇴직금·실업급여, 로또 당첨금 세금과 한국 커머스 API·MCP 연동을 정리한 2026년 기준 가이드 모음입니다.",
   "isPartOf": { "@type": "WebSite", "name": "새싹랩", "url": "https://seedworks.kr/" },
   "hasPart": [
     { "@type": "Article", "name": "2026년 4대보험료와 월 실수령액 계산법", "url": "https://seedworks.kr/guides/insurance-2026.html" },
     { "@type": "Article", "name": "퇴직금·실업급여 수급 조건 총정리", "url": "https://seedworks.kr/guides/severance-unemployment.html" },
     { "@type": "Article", "name": "연말정산 구조와 절세 우선순위", "url": "https://seedworks.kr/guides/year-end-tax-2026.html" },
-    { "@type": "Article", "name": "로또 당첨금 세금, 200만원과 3억원의 의미", "url": "https://seedworks.kr/guides/lotto-tax.html" }
+    { "@type": "Article", "name": "로또 당첨금 세금, 200만원과 3억원의 의미", "url": "https://seedworks.kr/guides/lotto-tax.html" },
+    { "@type": "Article", "name": "한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법", "url": "https://seedworks.kr/guides/korea-commerce-mcp.html" }
   ]
 }
 </script>
@@ -64,7 +65,7 @@
   <div class="wrap">
     <span class="eyebrow">GUIDES · 2026</span>
     <h1>계산 결과 뒤에 있는<br><span class="accent">제도와 조건</span></h1>
-    <p class="lead">계산기는 숫자를 빠르게 보여 주지만, 왜 그 숫자가 나오는지와 내가 그 제도의 대상인지는 설명하지 않습니다. 이 네 편의 가이드가 그 부분을 채웁니다.</p>
+    <p class="lead">계산기는 숫자를 빠르게 보여 주지만, 왜 그 숫자가 나오는지와 내가 그 제도의 대상인지는 설명하지 않습니다. 이 다섯 편의 가이드가 그 부분을 채웁니다. 마지막 편은 한국 커머스 데이터를 AI 도구에서 쓰는 개발자·자동화 가이드입니다.</p>
   </div>
 </section>
 
@@ -73,8 +74,8 @@
 
     <section>
       <div class="sec-head">
-        <h2>가이드 4편</h2>
-        <p class="sub">2026년 공개된 법령·고시를 기준으로 작성했고, 각 글 끝에 출처를 적어 두었습니다.</p>
+        <h2>가이드 5편</h2>
+        <p class="sub">01~04는 2026년 공개된 법령·고시를 기준으로, 05는 2026년 12월 19일 Apify Store 실측을 기준으로 작성했고, 각 글 끝에 출처를 적어 두었습니다.</p>
       </div>
 
       <div class="glist">
@@ -113,6 +114,15 @@
             <p>200만원은 공제가 아니라 문턱이라는 점, 22%와 33%가 어디에 붙는지, 실효세율이 어떻게 달라지는지를 금액별 표로 확인합니다.</p>
           </span>
         </a>
+
+        <a class="gcard" href="/guides/korea-commerce-mcp.html">
+          <span class="num" aria-hidden="true">05</span>
+          <span>
+            <b>한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법</b>
+            <span class="meta">2026.12.19 · 10분 · 개발자 도구 / API·MCP</span>
+            <p>도매꾹 공개 상품 검색(1호)과 무신사 랭킹 트렌드 레이더(2호) Apify Actor를 REST·MCP로 연결하는 복붙 설정, 입력·출력 예시, 요금과 수집 범위를 정리했습니다. 지금은 둘 다 무료입니다.</p>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -120,6 +130,7 @@
       <div class="panel">
         <h3>가이드를 읽는 순서</h3>
         <p class="small">처음 오셨다면 <b>01 → 03 → 02</b> 순서를 권합니다. 급여에서 무엇이 빠지는지(01)를 먼저 알고, 연말정산에서 무엇을 돌려받는지(03)를 본 다음, 퇴직할 때 정산되는 돈(02)을 확인하면 돈의 흐름이 한 줄로 이어집니다. 04는 관심 있을 때 따로 읽어도 충분합니다.</p>
+        <p class="small muted">05는 계산기와 별개로 만든 개발자·자동화 도구 안내입니다. 도매꾹·무신사 앱을 쓰지 않고도 AI 도구(Claude·Cursor·n8n)에서 상품·랭킹 데이터를 불러오는 방법을 다룹니다.</p>
         <p class="small muted" style="margin-bottom:0">각 가이드는 소속 회사·개인 상황에 따라 결과가 달라질 수 있는 부분을 ‘주의’ 박스로 표시했습니다. 그 부분은 회사 인사팀이나 관계 기관에 확인하는 편이 정확합니다.</p>
       </div>
     </section>

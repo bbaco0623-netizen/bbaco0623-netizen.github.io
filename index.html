@@ -7,8 +7,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2560972797723654" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>새싹랩 | 무료 생활·금융 계산기와 가이드 — 로또 실수령액·월급 실수령액·퇴직금</title>
-<meta name="description" content="회원가입 없이 쓰는 무료 계산기 4종과 실용 가이드. 로또 당첨금 실수령액·번호 조합기, 2026 월급 실수령액·연말정산, 퇴직금·퇴직소득세·실업급여를 한 화면에서 계산하고, 4대보험·연말정산·퇴직 절차는 가이드로 정리했습니다.">
-<meta name="keywords" content="무료 계산기, 실수령액 계산기, 로또 실수령액, 월급 실수령액, 2026 4대보험, 연말정산 환급, 퇴직금 계산기, 실업급여 계산기, 새싹랩">
+<meta name="description" content="회원가입 없이 쓰는 무료 계산기 4종과 실용 가이드. 로또 당첨금 실수령액·번호 조합기, 2026 월급 실수령액·연말정산, 퇴직금·퇴직소득세·실업급여를 한 화면에서 계산하고, 4대보험·연말정산·퇴직 절차는 가이드로 정리했습니다. 도매꾹·무신사 Apify API·MCP 연동 가이드도 제공합니다.">
+<meta name="keywords" content="무료 계산기, 실수령액 계산기, 로또 실수령액, 월급 실수령액, 2026 4대보험, 연말정산 환급, 퇴직금 계산기, 실업급여 계산기, 새싹랩, 도매꾹 API, 무신사 API, MCP, Apify">
 <meta name="author" content="새싹랩 (새싹 컴퍼니)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0d2036">
@@ -93,6 +93,7 @@
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
       <a href="#calculators" class="is-here">계산기</a>
+      <a href="#korea-commerce">API·MCP</a>
       <a href="#clovanote-backup">회의록 백업</a>
       <a href="/guides/">가이드</a>
       <a href="/about.html">소개</a>
@@ -107,7 +108,8 @@
     <p class="lead">로또 당첨금 실수령액부터 월급 실수령액, 연말정산 환급액, 퇴직금과 실업급여까지. 계산기로 바로 확인하고, 계산 근거와 절차는 가이드로 정리했습니다. 회원가입 없이, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
     <div class="chips">
       <span class="chip">무료 계산기 <b>4종</b></span>
-      <span class="chip">가이드 <b>4편</b></span>
+      <span class="chip">가이드 <b>5편</b></span>
+      <span class="chip">커머스 API·MCP <b>2종 · 무료</b></span>
       <span class="chip">2026 최저임금 <b>10,320원</b></span>
       <span class="chip">모바일 지원 · <b>설치 없음</b></span>
     </div>
@@ -225,6 +227,49 @@
       </div>
     </section>
 
+    <section id="korea-commerce">
+      <div class="sec-head">
+        <h2>한국 커머스 데이터 API·MCP <span class="pill">15호</span></h2>
+        <p class="sub">AI 에이전트와 자동화 도구(Claude·Cursor·n8n)에서 바로 호출하는 한국 커머스 데이터 도구입니다. 지금은 둘 다 무료로 실행할 수 있습니다.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://apify.com/seedlabs/korea-wholesale-product-search" target="_blank" rel="noopener">
+          <div class="top">
+            <span class="ico g" aria-hidden="true">도</span>
+            <span class="t"><b>1호 · 도매꾹 상품 검색 API·MCP</b><span>Apify Actor + MCP · 무료 · 비로그인 공개 데이터</span></span>
+          </div>
+          <p>도매꾹의 공개 검색 결과를 상품 1건 = 1행으로 돌려주는 Apify Actor입니다. 키워드나 카테고리로 찾고 원화 가격·최소주문수량·배송비·판매사·배지까지 JSON으로 받습니다.</p>
+          <ul>
+            <li>상품명 · 원화 가격(최저가~·즉시할인) · 최소주문수량 · 배송비</li>
+            <li>판매사명·등급 · 배지(주문수량별할인·흥정가능 등) · 상품 링크</li>
+            <li>로그인·쿠키 없이 공개 검색 페이지만 · 요청 간 1.5초 지연</li>
+          </ul>
+          <span class="go g">Apify Store에서 보기 →</span>
+        </a>
+
+        <a class="card" href="https://apify.com/seedlabs/korea-fashion-trend-radar" target="_blank" rel="noopener">
+          <div class="top">
+            <span class="ico b" aria-hidden="true">무</span>
+            <span class="t"><b>2호 · 무신사 K-Fashion Trend Radar API·MCP</b><span>Apify Actor + MCP · 무료 · 공개 랭킹 데이터</span></span>
+          </div>
+          <p>무신사 공개 랭킹 JSON API에서 상품 Top 101 · 브랜드 Top 200 · 검색어 Top 200을 하나의 스키마로 돌려줍니다. 직전 스냅샷과 비교한 순위 변동(Rising Radar)도 함께 계산합니다.</p>
+          <ul>
+            <li>상품 · 브랜드 · 검색어 랭킹 + 키워드·카테고리 검색</li>
+            <li>성별 · 연령대 · 주기(실시간/일/주/월) · 카테고리 필터</li>
+            <li>Rising Radar: 직전 대비 순위 변동 · 신규 진입 · 가격 변동</li>
+          </ul>
+          <span class="go">Apify Store에서 보기 →</span>
+        </a>
+      </div>
+      <div class="callout ok" style="margin-top:14px">
+        <p><b>지금은 두 도구 모두 무료(FREE)</b> — 액터 유료화가 설정되지 않아 건당 과금이 없습니다(Apify 계정·플랫폼 사용량 요금만 적용). Claude·Cursor·n8n·REST에서 붙이는 복붙 설정과 예시는 <a href="/guides/korea-commerce-mcp.html">연동 가이드</a>와 <a href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools" target="_blank" rel="noopener">GitHub 예시 레포</a>에 정리했습니다.</p>
+      </div>
+      <div class="cta-row" style="margin-top:14px">
+        <a class="btn btn-solid" href="/guides/korea-commerce-mcp.html">한국어 연동 가이드 보기 →</a>
+        <a class="btn btn-solid" href="https://github.com/bbaco0623-netizen/korea-commerce-mcp-tools" target="_blank" rel="noopener">GitHub 예시 레포 →</a>
+      </div>
+    </section>
+
     <section>
       <div class="sec-head">
         <h2>2026년, 숫자로 먼저 확인할 것</h2>
@@ -253,8 +298,8 @@
 
     <section>
       <div class="sec-head">
-        <h2>계산기와 함께 읽는 가이드</h2>
-        <p class="sub">계산 결과가 왜 그렇게 나오는지, 제도는 어떤 조건에서 적용되는지를 정리했습니다.</p>
+        <h2>함께 읽는 가이드</h2>
+        <p class="sub">계산 결과가 왜 그렇게 나오는지, 제도는 어떤 조건에서 적용되는지를 정리했습니다. 05는 AI 도구에서 한국 커머스 데이터를 쓰는 연동 가이드입니다.</p>
       </div>
       <div class="glist">
         <a class="gcard" href="/guides/insurance-2026.html">
@@ -287,6 +332,14 @@
             <b>로또 당첨금 세금, 200만원과 3억원의 의미</b>
             <span class="meta">가이드 · 6분</span>
             <p>비과세 문턱과 22%·33% 구간, 실효세율 표, 200만원을 살짝 넘길 때 생기는 역전 구간.</p>
+          </span>
+        </a>
+        <a class="gcard" href="/guides/korea-commerce-mcp.html">
+          <span class="num" aria-hidden="true">05</span>
+          <span>
+            <b>한국 커머스 API·MCP, Claude·Cursor·n8n에서 바로 쓰는 법</b>
+            <span class="meta">가이드 · 10분</span>
+            <p>도매꾹 상품 검색(1호)과 무신사 트렌드 레이더(2호) Apify Actor를 REST·MCP로 연결하는 복붙 설정과 예시.</p>
           </span>
         </a>
       </div>
