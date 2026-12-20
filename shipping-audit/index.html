@@ -173,6 +173,13 @@
     .rule-card p { margin:4px 0 0; font-size:13.5px; color:#455064; }
     .rule-card .formula { margin-top:8px; font-size:12.5px; background:#f6f8fb; border:1px solid #e3e9f1; border-radius:10px; padding:8px 10px; color:#33415a; }
     .anchor-btn { scroll-margin-top:90px; }
+    /* 모바일 헤더: 브랜드·메뉴가 한 줄에 들어가도록 */
+    @media (max-width: 560px) {
+      .site-head .brand .txt small { display:none; }
+      .site-head .brand .txt { white-space:nowrap; }
+      .site-head .topnav { gap:0; }
+      .site-head .topnav a { font-size:12px; padding:6px 6px; white-space:nowrap; }
+    }
   </style>
 </head>
 <body>
