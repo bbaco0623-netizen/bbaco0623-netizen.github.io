@@ -3,6 +3,7 @@
 - 18호 사업 · 새싹랩(Seed Lab) 웹툴 · 배포 URL: https://seedworks.kr/shipping-audit/
 - 정산 엑셀(`.xlsx`, `.xls`)·CSV를 **브라우저 안에서만** 읽어 배송비 누수 의심 건을 진단합니다. 파일은 어떤 서버로도 전송되지 않습니다.
 - 무료: 총 누수 예상 금액 + 유형별 건수 + 상위 5건 상세(유형별 대표 1건 + 누수 큰 순)
+- 샘플 공유 링크: https://seedworks.kr/shipping-audit/?demo=1 (샘플 데이터로 바로 진단된 화면)
 - Pro(₩29,000 · 1회 결제): 전체 누수 건 목록 + 엑셀(.xlsx)·CSV 리포트 다운로드 + 분쟁·재청구용 요약표
 - Polar 상품: `SmartStore Shipping Audit Pro` (One-time · Fixed price · KRW 29,000)
   - product id `a60c0109-4525-4e07-8490-003730b087b5`

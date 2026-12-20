@@ -633,6 +633,11 @@
       var el = $(id);
       if (el) el.addEventListener('change', recalc);
     });
+
+    // 샘플 공유 링크: https://seedworks.kr/shipping-audit/?demo=1 → 샘플 데이터로 바로 진단
+    try {
+      if (window.URLSearchParams && new URLSearchParams(window.location.search).get('demo') === '1') loadSample();
+    } catch (e) { /* ignore */ }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
