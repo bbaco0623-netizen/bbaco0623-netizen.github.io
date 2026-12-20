@@ -96,6 +96,7 @@
       <a href="#korea-commerce">API·MCP</a>
       <a href="#clovanote-backup">회의록 백업</a>
       <a href="#naver-map-exporter">지도 백업</a>
+      <a href="#shipping-audit">배송비 진단</a>
       <a href="/guides/">가이드</a>
       <a href="/about.html">소개</a>
     </nav>
@@ -307,6 +308,42 @@
       </div>
     </section>
 
+    <section id="shipping-audit">
+      <div class="sec-head">
+        <h2>새싹랩 도구 — 스마트스토어 배송비 누수 진단 <span class="pill">18호</span></h2>
+        <p class="sub">스마트스토어 정산 엑셀(.xlsx·.csv)을 브라우저 안에서만 분석해 배송비가 새는 주문을 찾아내는 웹툴입니다. 파일은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="pro-grid">
+        <div class="panel">
+          <h3>이런 도구입니다</h3>
+          <ul class="checklist">
+            <li><b>① 합배송 중복 배송비</b> — 같은 주문의 여러 상품 줄, 또는 같은 수취인·주소의 가까운 재주문(기본 3일)에 배송비가 각각 청구된 건.</li>
+            <li><b>② 제주·도서산간 추가비 누락</b> — 제주(3,000원)·도서산간(5,000원) 기준 추가배송비가 청구되지 않았거나 적게 청구된 건.</li>
+            <li><b>③ 무료배송 배송비 과다·역마진</b> — 무료배송 주문 중 배송비 지출 비중이 기준(기본 10%)을 넘거나 원가 차감 시 역마진인 건.</li>
+            <li><b>④ 반품·교환 배송비 미회수</b> — 반품·교환 건인데 반품·교환 배송비가 0원이거나 기준보다 적게 청구된 건.</li>
+            <li><b>100% 브라우저 로컬 처리</b> — 엑셀·CSV는 인터넷으로 전송되지 않고 브라우저 안에서만 읽고 계산합니다. 샘플 데이터로 바로 체험할 수 있습니다.</li>
+          </ul>
+          <p class="small muted">네이버·스마트스토어와 제휴·후원·승인 관계가 없는 독립 도구입니다. 더 자세한 설명은 <a href="/shipping-audit/">제품 안내·진단 도구 페이지</a>와 <a href="/shipping-audit/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+        </div>
+        <div class="pro-price">
+          <div class="price-card">
+            <span class="price-tag">무료</span>
+            <strong>₩0</strong>
+            <p>총 누수 예상 금액 요약 · 유형별 건수 · 상위 5건 상세 미리보기 · 샘플 데이터 체험.</p>
+            <a class="btn btn-solid pro-buy" href="/shipping-audit/">무료로 진단하기 →</a>
+          </div>
+          <div class="price-card hot">
+            <span class="price-tag hot">Pro · 1회 결제</span>
+            <strong>₩29,000</strong>
+            <p>전체 누수 건 목록 + 엑셀(.xlsx)·CSV 리포트 다운로드 + 분쟁·재청구용 요약표. 1회 결제, 구독 없음.</p>
+            <!-- Polar Checkout Link (상품: SmartStore Shipping Audit Pro, ₩29,000 단건 결제) -->
+            <a class="btn btn-solid pro-buy" id="polar-checkout-shipping-audit" href="https://buy.polar.sh/polar_cl_lOYCEvkkBgZXqTrMGDjp2XPOr1BxAW5Dnc0pz0eMmch" target="_blank" rel="noopener">Pro 이용권 구매 · 29,000원</a>
+            <p class="small muted">Polar(Seedworks) 안전 결제 · 1회 결제, 구독 없음 · 결제 후 라이선스 키(SND-…)가 발급됩니다. 문의: <a href="mailto:bbaco0623@gmail.com">bbaco0623@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="sec-head">
         <h2>2026년, 숫자로 먼저 확인할 것</h2>
@@ -453,6 +490,7 @@
         <a href="/">홈</a>
         <a href="/clova-exporter/">회의록 전체백업</a>
         <a href="/naver-map-exporter/">지도 저장 목록 백업</a>
+        <a href="/shipping-audit/">배송비 누수 진단</a>
         <a href="/lotto-calc/hub/">계산기 허브</a>
         <a href="/guides/">가이드</a>
         <a href="/about.html">소개·문의</a>

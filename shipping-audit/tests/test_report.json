@@ -1,0 +1,282 @@
+{
+  "passed": 55,
+  "total": 55,
+  "ok": true,
+  "results": [
+    {
+      "name": "parseNumber 3,000원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseNumber ₩29,000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseNumber (1,500)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseNumber 무료 → null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseNumber 빈값 → null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseNumber 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseDate 2026-12-01 10:12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseDate 2026.12.01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseDate 20261201",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parseDate 빈값 → null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "normalizeAddress 괄호 무시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "샘플 헤더 자동 매핑",
+      "ok": true,
+      "detail": "{'orderNo': 0, 'orderDate': 1, 'recipient': 2, 'address': 3, 'product': 4, 'quantity': 5, 'amount': 6, 'productCost': 7, 'shippingFee': 8, 'extraFee': 9, 'returnFee': 10, 'claimType': 11, 'shippingCost': 12, 'tracking': 13, 'courier': -1}"
+    },
+    {
+      "name": "변형 헤더 주문번호/주문일시/수취인/주소",
+      "ok": true,
+      "detail": "{'orderNo': 0, 'orderDate': 1, 'recipient': 2, 'address': 3, 'product': 4, 'quantity': 5, 'amount': 6, 'productCost': -1, 'shippingFee': 7, 'extraFee': 8, 'returnFee': 9, 'claimType': 10, 'shippingCost': 11, 'tracking': 12, 'courier': -1}"
+    },
+    {
+      "name": "변형 헤더 금액/배송비/추가비/반품비/사유/지출",
+      "ok": true,
+      "detail": "{'orderNo': 0, 'orderDate': 1, 'recipient': 2, 'address': 3, 'product': 4, 'quantity': 5, 'amount': 6, 'productCost': -1, 'shippingFee': 7, 'extraFee': 8, 'returnFee': 9, 'claimType': 10, 'shippingCost': 11, 'tracking': 12, 'courier': -1}"
+    },
+    {
+      "name": "CSV BOM 제거 + 3열 헤더",
+      "ok": true,
+      "detail": "['주문번호', '상품명', '금액']"
+    },
+    {
+      "name": "CSV 따옴표 안 쉼표 유지",
+      "ok": true,
+      "detail": "['A-1', '텀블러, 500ml', '15900']"
+    },
+    {
+      "name": "CSV 따옴표 이스케이프",
+      "ok": true,
+      "detail": "['A-2', '따옴표 \"강조\"', '9900']"
+    },
+    {
+      "name": "헤더 행 자동 탐지(3행)",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "합계행 제외",
+      "ok": true,
+      "detail": "[['A-1', '2026-12-01', '홍길동', '서울 어딘가', '상품A', '15,900', '3,000', '0']]"
+    },
+    {
+      "name": "지역 제주",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "지역 서귀포",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "지역 울릉 도서산간",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "지역 백령 도서산간",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "지역 일반",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "샘플 주문(행) 27건",
+      "ok": true,
+      "detail": "27"
+    },
+    {
+      "name": "샘플 주문번호 26건",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "name": "샘플 누수 14건",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "샘플 총 누수 31,270원",
+      "ok": true,
+      "detail": "31270"
+    },
+    {
+      "name": "① 합배송 3건 / 9,000원",
+      "ok": true,
+      "detail": "{'count': 3, 'amount': 9000, 'label': '합배송 중복 배송비'}"
+    },
+    {
+      "name": "② 도서산간 4건 / 10,000원",
+      "ok": true,
+      "detail": "{'count': 4, 'amount': 10000, 'label': '제주·도서산간 추가비 누락'}"
+    },
+    {
+      "name": "③ 무료배송 5건 / 7,770원",
+      "ok": true,
+      "detail": "{'count': 5, 'amount': 7770, 'label': '무료배송 배송비 과다·역마진'}"
+    },
+    {
+      "name": "④ 반품·교환 2건 / 4,500원",
+      "ok": true,
+      "detail": "{'count': 2, 'amount': 4500, 'label': '반품·교환 배송비 미회수'}"
+    },
+    {
+      "name": "개별 누수 건 목록 일치",
+      "ok": true,
+      "detail": "{'got': [('dup', '20261201-0001/20261202-0011', 3000), ('dup', '20261202-0004', 3000), ('dup', '20261205-0001/20261206-0001', 3000), ('margin', '20261201-0002', 620), ('margin', '20261203-0001', 2010), ('margin', '20261203-0002', 1710), ('margin', '20261208-0001', 2110), ('margin', '20261209-0002', "
+    },
+    {
+      "name": "정상 건 미탐지 20261210-0001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261204-0002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261204-0003",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261205-0002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261206-0003",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261207-0001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261207-0002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261209-0001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "정상 건 미탐지 20261209-0003",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "역마진 판정",
+      "ok": true,
+      "detail": "역마진"
+    },
+    {
+      "name": "같은 주문 중복: 과다 3000·지출 3000",
+      "ok": true,
+      "detail": "{'type': 'dup', 'severity': '중복 청구', 'title': '같은 주문에 배송비 2회 청구 — 합배송 중복', 'loss': 3000, 'overcharged': 3000, 'wasted': 3000, 'orderNos': ['20261202-0004'], 'date': '2026-12-02', 'recipient': '한지우', 'address': '대전 유성구 대학로 99', 'product': '스테인리스 텀블러, 스테인리스 텀블러 리필 뚜껑', 'rows': [8, 9], 'basisText': '한 "
+    },
+    {
+      "name": "합배송 기간 0일 → 재주문 묶음 2건 제외(12건/25,270원)",
+      "ok": true,
+      "detail": "(12, 25270)"
+    },
+    {
+      "name": "제주 기준 4,000원 → 도서산간 5건 / 14,000원, 총 35,270원",
+      "ok": true,
+      "detail": "(35270, {'count': 5, 'amount': 14000, 'label': '제주·도서산간 추가비 누락'})"
+    },
+    {
+      "name": "반품 기준 5,000원 → 4건 / 12,500원",
+      "ok": true,
+      "detail": "{'count': 4, 'amount': 12500, 'label': '반품·교환 배송비 미회수'}"
+    },
+    {
+      "name": "CSV BOM 시작",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV 헤더",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV 총계 행",
+      "ok": true,
+      "detail": "0원(결제액의 12.6%) · 기준 10% 초과분 620원 · 원가 9,000원 차감 마진 11,800원\",무료배송 기준 금액을 올리거나 배송비 별도 부과·묶음 구매 유도 · 저가 상품은 조건부 무료배송으로 전환\r\n\r\n총계,,,,,,,,,31270,누수 14건 · 진단 주문 26건,\r\n"
+    },
+    {
+      "name": "CSV 14건 데이터 행",
+      "ok": true,
+      "detail": "17"
+    },
+    {
+      "name": "수식 주입 방지 (=cmd)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "수식 주입 방지 (-1+1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "일반 텍스트 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "요약 라인에 총 누수·기준 포함",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

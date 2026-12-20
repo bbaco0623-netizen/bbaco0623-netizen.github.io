@@ -26,6 +26,9 @@
 | `/clova-exporter/` | 14호 제품 랜딩 | 회의록 전체백업(클로바노트 일괄 내보내기) 소개·무료 5개 vs Pro 평생 4,900원·Polar 결제 자리 |
 | `/clova-exporter/privacy.html` | 14호 개인정보처리방침 (한국어) | Chrome 웹 스토어 제출 URL |
 | `/clova-exporter/privacy_en.html` | 14호 Privacy Policy (English) | 영문 방침 |
+| `/naver-map-exporter/` | 16호 제품 랜딩 | 지도 저장 목록 백업(네이버 지도 → CSV·JSON·KML) 소개·무료 vs Pro 4,900원·Polar 결제 링크 |
+| `/shipping-audit/` | 18호 진단 도구 | 스마트스토어 배송비 누수 진단 — 정산 엑셀(.xlsx·.csv) 브라우저 로컬 진단, 무료 요약·상위 5건 vs Pro 29,000원(전체 목록·엑셀/CSV 리포트·분쟁·재청구 요약표). 상세는 `shipping-audit/README.md` |
+| `/shipping-audit/privacy.html` | 18호 개인정보처리방침 | 파일 로컬 처리·Polar 라이선스 키 검증 고지 |
 | `/404.html` | 오류 페이지 | 홈·계산기로 안내 |
 | `/robots.txt` | 크롤러 규칙 | 전체 허용 + sitemap |
 | `/sitemap.xml` | 사이트맵 | 루트·가이드·정책·`/clova-exporter/` + `/lotto-calc/…` 5개 URL |
@@ -44,6 +47,7 @@
 - **문의 이메일** — `about.html`, `privacy.html`, `terms.html` 끝의 작은 `<script>` 안 `u = ['bbaco0623','gmail','com']` 배열만 바꾸면 됩니다(주소를 그대로 두지 않아 스팸 수집을 줄이는 방식).
 - **새 가이드 추가** — `guides/` 안에 파일을 만들고, `guides/index.html` 목록과 `sitemap.xml`에 URL을 추가합니다.
 - **14호 Pro 결제 링크** — `index.html`의 `#clovanote-backup` 섹션과 `clova-exporter/index.html` 요금 카드의 `#polar-checkout`에 Polar 체크아웃 링크(`https://buy.polar.sh/polar_cl_d5VVSOmByLd0T6mYmBHUghUWXWMy1rSeaSaQ13mbjN0`, 상품 `Clova Exporter Pro` ₩4,900 단건 결제)가 연결되어 있습니다(2026-12-19, Polar Account Review 승인 완료). 링크를 바꾸려면 두 파일의 같은 `href`만 고치면 됩니다. 14호는 Chrome 웹 스토어에 공개되어 `index.html`의 `#clovanote-backup`과 `clova-exporter/index.html` 히어로에 설치 버튼(`https://chromewebstore.google.com/detail/jndhlceabpgjbildanhmcmjgbjjfgcen`)이 활성화되어 있습니다(2026-12-20, v1.0.1 Polar 연동 버전 검토 제출).
+- **18호 배송비 누수 진단** — 파일은 `shipping-audit/` 전체(진단 코어 `audit-core.js`, 화면 `app.js`, 샘플 `sample-data.js`, 로컬 SheetJS `vendor/xlsx.full.min.js`, 테스트 `tests/`). Polar 상품 `SmartStore Shipping Audit Pro`(₩29,000 · 1회 결제 · 라이선스 키 `SND-` · benefit id `82068f75-c030-4b12-a099-6727200b7a48`) · 체크아웃 `https://buy.polar.sh/polar_cl_lOYCEvkkBgZXqTrMGDjp2XPOr1BxAW5Dnc0pz0eMmch`. 메인 `#shipping-audit` 섹션·`shipping-audit/index.html`의 `#polar-checkout`·`app.js`의 `POLAR` 상수를 함께 맞춥니다. 테스트: `cd shipping-audit && python3 tests/run_tests.py`.
 - **네이버 개인 광고주 표기** — 메인 페이지를 포함한 모든 페이지 푸터의 `p.biz`에 운영자(성명·연락처·이메일)가 표시되어 있습니다. 광고주 정보와 일치하게 유지하세요.
 
 ---
@@ -102,6 +106,8 @@ https://seedworks.kr/ads.txt
 https://seedworks.kr/clova-exporter/
 https://seedworks.kr/clova-exporter/privacy.html
 https://seedworks.kr/clova-exporter/privacy_en.html
+https://seedworks.kr/shipping-audit/
+https://seedworks.kr/shipping-audit/privacy.html
 https://seedworks.kr/lotto-calc/
 https://seedworks.kr/lotto-calc/sitemap.xml
 ```
