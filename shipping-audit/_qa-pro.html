@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>QA — Pro 화면 확인용 임시 페이지</title>
+</head>
+<body>
+  <p>QA 전용 임시 페이지 (Pro 화면 렌더링·다운로드 확인 후 삭제)…</p>
+  <script>
+    try {
+      localStorage.setItem('seedworks_shipping_audit_pro_v1', JSON.stringify({
+        key: 'SND-QA00-TEST-0000', activatedAt: new Date().toISOString(), source: 'qa-render-test'
+      }));
+    } catch (e) {}
+    location.replace('./?demo=1');
+  </script>
+</body>
+</html>
