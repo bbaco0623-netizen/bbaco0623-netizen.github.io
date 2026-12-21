@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korean Fan Letter Translator — FanTone | Write like a Korean fan</title>
+  <meta name="description" content="Type a fan message in English or Japanese and get 3 natural Korean versions — a warm fan letter, a cheesy simp moment, and a short Weverse/Bubble comment — with romanization, character counters and a shareable PNG card.">
+  <meta name="keywords" content="korean fan letter translator, how to write a fan letter in Korean, Weverse Korean comment helper, kpop fan letter, Bubble comment Korean, 한국어 팬레터 번역">
+  <meta name="author" content="FanTone · 새싹 컴퍼니 (Seed Lab)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#120826">
+  <link rel="canonical" href="https://seedworks.kr/fantone/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FanTone">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Korean Fan Letter Translator — FanTone">
+  <meta property="og:description" content="Your fan letter, in the Korean fans actually write. 3 fan tones + romanization + a shareable card. Free 3 tries a day.">
+  <meta property="og:url" content="https://seedworks.kr/fantone/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korean Fan Letter Translator — FanTone">
+  <meta name="twitter:description" content="Type a message in English or 日本語 → 3 Korean fan tones + romanization + PNG card.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4d94'/%3E%3Cstop offset='1' stop-color='%236e7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%8E%A4%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Jua-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSansKR-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FanTone — Korean Fan Letter Translator",
+    "url": "https://seedworks.kr/fantone/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Turns a global K-pop fan's message into 3 natural Korean fan tones with romanization, character counters and a shareable PNG card.",
+    "inLanguage": ["en", "ko", "ja"],
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Credit pack (50 uses)", "price": "1.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro monthly", "price": "2.99", "priceCurrency": "USD" }
+    ],
+    "publisher": { "@type": "Organization", "name": "새싹 컴퍼니 (Seed Lab)", "url": "https://seedworks.kr/" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#studio">Skip to the translator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="FanTone home">
+      <span class="logo" aria-hidden="true">🎤</span>
+      <span class="brand-txt"><b>FanTone</b><small>Korean fan tone translator · seedworks.kr</small></span>
+    </a>
+    <div class="head-right">
+      <span class="free-pill" id="freePill">Free today · <b id="freeLeft">3</b>/<span id="freeLimit">3</span></span>
+      <button class="ghost-btn" id="upgradeBtn" type="button">Upgrade</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">💜 For global K-pop fans · English · 日本語</span>
+    <h1>Your fan letter, in the <span class="grad-text">Korean fans actually write.</span></h1>
+    <p class="hero-sub">Type a message in English or 日本語. FanTone turns it into three Korean versions — a warm fan letter, a cheesy simp moment, and a short Weverse/Bubble comment — with romanization so you know how it sounds.</p>
+    <p class="disclaimer-mini">Unofficial fan tool · not affiliated with any artist, agency, or platform · FanTone only writes text — you copy &amp; post it yourself.</p>
+  </section>
+
+  <section class="wrap studio" id="studio" aria-label="FanTone translator">
+    <!-- INPUT -->
+    <form class="panel input-panel" id="translateForm" novalidate>
+      <div class="panel-head">
+        <div>
+          <span class="step">STEP 1</span>
+          <h2>Your message</h2>
+        </div>
+        <span class="counter" id="inputCount">0 / 500</span>
+      </div>
+      <textarea id="inputText" maxlength="500" rows="4" placeholder="e.g. I missed you so much 😭 Thank you for always being my light." aria-label="Your message"></textarea>
+      <div class="chips" id="exampleChips" aria-label="Example messages"></div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="step">STEP 2</span>
+          <span class="field-title" id="addrLabel">Who are you writing to?</span>
+        </div>
+        <div class="addr-grid" id="addrGrid" role="radiogroup" aria-labelledby="addrLabel"></div>
+        <div class="name-row" id="nameRow" hidden>
+          <input id="biasName" type="text" maxlength="16" placeholder="Name for '님' (e.g. Jimin)" autocomplete="off" aria-label="Your bias's name">
+          <span class="name-hint">We add 님 (polite) or 아/야 (casual).</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="step">STEP 3</span>
+          <span class="field-title" id="honLabel">Speech style</span>
+        </div>
+        <div class="seg" id="honorificSeg" role="radiogroup" aria-labelledby="honLabel">
+          <button type="button" data-hon="polite" class="is-active" aria-pressed="true">존댓말 · Polite</button>
+          <button type="button" data-hon="casual" aria-pressed="false">반말 · Casual</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="step">STEP 4</span>
+          <span class="field-title">Situation</span>
+        </div>
+        <div class="chips" id="situationChips" role="radiogroup" aria-label="Situation"></div>
+      </div>
+
+      <button class="translate-btn" id="translateBtn" type="submit">
+        <span class="btn-label">✨ Translate into Korean fan tone</span>
+        <span class="btn-sub" id="btnSub">3 free tries left today</span>
+      </button>
+      <p class="demo-note" id="modeNote" hidden></p>
+    </form>
+
+    <!-- OUTPUT -->
+    <div class="panel output-panel" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <span class="step">OUTPUT</span>
+          <h2>Your Korean fan tones</h2>
+        </div>
+        <span class="mode-badge" id="modeBadge">DEMO ENGINE</span>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-emoji" aria-hidden="true">💌</div>
+        <p class="empty-title">Your 3 Korean tones will appear here</p>
+        <p class="empty-sub">Pick an example on the left or type your own message, then press <b>Translate</b>.</p>
+      </div>
+
+      <div id="resultsWrap" hidden>
+        <div class="engine-notice" id="engineNotice" hidden></div>
+        <div id="resultsList"></div>
+        <div class="terms-row" id="termsRow" hidden></div>
+        <div class="out-actions">
+          <button type="button" class="btn-card" id="cardBtn">🎨 PNG share card</button>
+          <button type="button" class="btn-x" id="shareXBtn"><span class="x-logo">𝕏</span> Share on X</button>
+        </div>
+        <p class="out-foot">AI-generated draft — read it once more before you send it. <button type="button" class="link-btn" id="reportBtn">Report this result</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="wrap block" aria-label="How FanTone works">
+    <div class="block-head">
+      <span class="step">HOW IT WORKS</span>
+      <h2>From “I missed you” to “보고 싶었어요 진짜” in 5 seconds</h2>
+      <p>Machine translators give you textbook Korean. FanTone gives you the words Korean fans actually type on Weverse, Bubble and fan letters.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Type it in your own words</h3>
+        <p>English, 日本語 or a short mix — up to 500 characters. Use fandom words like “my bias”, “comeback” or “photocard” and FanTone swaps in the Korean fandom terms.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>Pick your fan tone</h3>
+        <p>Choose your title (오빠 · 언니 · 형 · 누나 · Name + 님), polite 존댓말 or casual 반말, and the situation. You get 3 Korean versions at once: 💌 letter, 🫠 simp, 💬 short comment.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Copy, post, or share the card</h3>
+        <p>Each version shows romanization, an English meaning note and a Weverse/Bubble character counter. One-click copy, or download a 1080×1440 PNG card for X and Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FANDOM DICTIONARY -->
+  <section class="wrap block" aria-label="Fandom dictionary">
+    <div class="dict-panel">
+      <span class="step">FANDOM DICTIONARY</span>
+      <h2>Speak fan, not textbook</h2>
+      <p>Papago says “사랑해”. Korean fans write “내 최애 진짜 최고야”. FanTone knows the fandom words — here are the ones global fans ask about most.</p>
+      <div class="dict-pills" id="dictPreview"></div>
+      <details class="dict-all">
+        <summary>See all <b id="dictCount">100</b> fandom terms</summary>
+        <div class="dict-pills" id="dictAll"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="wrap block pricing" id="pricing" aria-label="Pricing">
+    <div class="block-head">
+      <span class="step">PRICING</span>
+      <h2>Start free. Go unlimited for less than a coffee.</h2>
+      <p>No account needed. Payments are handled securely by Polar (merchant of record) — taxes and receipts included.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="plan-tag">FREE</span>
+        <div class="price">$0</div>
+        <p>3 translations per day. All 3 tones, romanization, character counters and PNG share cards.</p>
+        <button class="plan-btn" type="button" data-open-upgrade>Try it free</button>
+      </div>
+      <div class="price-card">
+        <span class="plan-tag">CREDIT PACK</span>
+        <div class="price">$1.99 <small>one-time</small></div>
+        <p>50 translations that never expire. Perfect for comeback season and birthday projects.</p>
+        <button class="plan-btn" type="button" data-plan="credit">Get 50 credits · $1.99</button>
+      </div>
+      <div class="price-card featured">
+        <span class="plan-tag hot">MOST POPULAR</span>
+        <div class="price">$2.99 <small>/ month</small></div>
+        <p>Unlimited* translations for your whole fandom life. Cancel anytime in the Polar customer portal.</p>
+        <button class="plan-btn primary" type="button" data-plan="monthly">Go Pro · $2.99/mo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div><span class="foot-brand">FanTone</span> · by 새싹 컴퍼니 (Seed Lab) · <a href="https://seedworks.kr/">seedworks.kr</a></div>
+    <div class="foot-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:bbaco0623@gmail.com">Contact</a></div>
+    <p class="foot-note">FanTone is an unofficial fan tool. It is not affiliated with, endorsed by, or connected to any artist, agency, or platform. No artist photos, logos, or music are used. For fans aged 14+. AI-generated text is a draft — check it before sending. *Pro fair use: 30 translations per day.</p>
+  </div>
+</footer>
+
+<!-- CARD MODAL -->
+<div class="modal-backdrop" id="cardModal" aria-hidden="true">
+  <div class="modal card-modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close share card">✕</button>
+    <div class="card-layout">
+      <div class="card-preview">
+        <canvas id="cardCanvas" width="1080" height="1440" aria-label="FanTone share card preview"></canvas>
+      </div>
+      <div class="card-controls">
+        <span class="step">SHARE CARD</span>
+        <h3 id="cardModalTitle">Save it for X &amp; Instagram</h3>
+        <p class="modal-sub">1080 × 1440 PNG with your message, all 3 Korean tones, romanization and a small FanTone watermark.</p>
+        <div class="theme-label">Card theme</div>
+        <div class="themes" id="themeSwatches" role="radiogroup" aria-label="Card theme"></div>
+        <button type="button" class="download-btn" id="downloadBtn">⬇ Download PNG</button>
+        <p class="card-tip">📱 On a phone: press and hold the image to save it to Photos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div class="modal-backdrop" id="upgradeModal" aria-hidden="true">
+  <div class="modal upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close upgrade options">✕</button>
+    <span class="step">FANTONE PRO</span>
+    <h3 id="upgradeTitle">Unlock unlimited Korean fan tones</h3>
+    <p class="modal-sub" id="upgradeSub">No account needed. Payments are handled by Polar — cancel anytime.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Credit pack</div>
+        <div class="plan-price">$1.99 <small>one-time</small></div>
+        <p class="plan-desc">50 translations · never expire</p>
+        <ul>
+          <li>All 3 fan tones</li>
+          <li>Romanization &amp; character counters</li>
+          <li>PNG share cards</li>
+        </ul>
+        <button type="button" class="plan-btn" data-plan="credit" id="buyCreditBtn">Get 50 credits · $1.99</button>
+      </div>
+      <div class="plan featured">
+        <span class="plan-tag hot">MOST POPULAR</span>
+        <div class="plan-name">Pro monthly</div>
+        <div class="plan-price">$2.99 <small>/ month</small></div>
+        <p class="plan-desc">Unlimited* translations</p>
+        <ul>
+          <li>Fair use: 30 translations/day</li>
+          <li>All 3 fan tones + romanization</li>
+          <li>PNG share cards · cancel anytime</li>
+        </ul>
+        <button type="button" class="plan-btn primary" data-plan="monthly" id="buyMonthlyBtn">Go Pro · $2.99/mo</button>
+      </div>
+    </div>
+    <p class="polar-status" id="polarStatus"></p>
+    <button type="button" class="link-btn center" data-close-modal>Maybe later</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:20px 22px;color:#ffd0a6">FanTone needs JavaScript to translate your message. Please enable JavaScript and reload.</div>
+</noscript>
+
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/translator.js"></script>
+<script src="assets/card.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
