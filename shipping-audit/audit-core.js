@@ -1,6 +1,6 @@
 /*!
  * 스마트스토어 배송비 누수 진단 — 진단 코어 (audit-core.js)
- * 새싹랩(Seed Lab) · 100% 브라우저 로컬 처리. 이 파일은 네트워크 요청을 하지 않습니다.
+ * 씨드랩 (seed labs) · 100% 브라우저 로컬 처리. 이 파일은 네트워크 요청을 하지 않습니다.
  *
  * 브라우저에서는 window.ShippingAuditCore, Node/QuickJS에서는 module.exports 로 쓸 수 있습니다.
  */

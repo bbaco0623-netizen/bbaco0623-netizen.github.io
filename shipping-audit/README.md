@@ -1,6 +1,6 @@
 # 스마트스토어 배송비 누수 진단 (`/shipping-audit/`)
 
-- 18호 사업 · 새싹랩(Seed Lab) 웹툴 · 배포 URL: https://seedworks.kr/shipping-audit/
+- 18호 사업 · 씨드랩 (seed labs) 웹툴 · 배포 URL: https://seedworks.kr/shipping-audit/
 - 정산 엑셀(`.xlsx`, `.xls`)·CSV를 **브라우저 안에서만** 읽어 배송비 누수 의심 건을 진단합니다. 파일은 어떤 서버로도 전송되지 않습니다.
 - 무료: 총 누수 예상 금액 + 유형별 건수 + 상위 5건 상세(유형별 대표 1건 + 누수 큰 순)
 - 샘플 공유 링크: https://seedworks.kr/shipping-audit/?demo=1 (샘플 데이터로 바로 진단된 화면)

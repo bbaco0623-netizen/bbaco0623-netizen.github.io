@@ -1,9 +1,9 @@
-# 새싹랩 (Seed Lab) — 루트 사이트
+# 씨드랩 (seed labs) — 루트 사이트
 
 `https://seedworks.kr/` 의 **루트 사이트**입니다.
 기존 계산기(`/lotto-calc/…`)는 별도 저장소(`bbaco0623-netizen/lotto-calc`)에 그대로 두고, 이 저장소는 그 계산기들을 묶는 **허브 + 가이드 + 정책 페이지** 역할만 합니다.
 
-- 운영: 새싹랩(Seed Lab) · 운영자 박효순 · 연락처 010-7175-0623 · 이메일 bbaco0623@gmail.com
+- 운영: 씨드랩 (seed labs) · 대표 박효순 · 사업자등록번호 482-17-03056 · 통신판매업신고 제 2026-화성동탄-4731 호 · 이메일 bbaco0623@gmail.com
 - 호스팅: GitHub Pages (main 브랜치 / 루트) + 커스텀 도메인 `seedworks.kr` (CNAME, Let's Encrypt, Enforce HTTPS)
 - 외부 의존: 없음 (CDN·폰트·라이브러리 0, JS는 문의 주소 표시용 소량)
 - 구 주소 `https://bbaco0623-netizen.github.io/...`는 `https://seedworks.kr/...`로 301 리다이렉트됩니다(Chrome 웹 스토어에 제출한 `/clova-exporter/privacy.html` 포함).
