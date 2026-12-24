@@ -13,5 +13,5 @@ window.FANTONE_CONFIG = {
   POLAR_MONTHLY_URL: "",
   SITE_URL: "https://seedworks.kr/fantone/",
   DAILY_FREE_LIMIT: 3,
-  CONTACT_EMAIL: "bbaco0623@gmail.com"
+  CONTACT_EMAIL: "hello@seedworks.kr"
 };

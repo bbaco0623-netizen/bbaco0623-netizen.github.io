@@ -3,7 +3,7 @@
 `https://seedworks.kr/` 의 **루트 사이트**입니다.
 기존 계산기(`/lotto-calc/…`)는 별도 저장소(`bbaco0623-netizen/lotto-calc`)에 그대로 두고, 이 저장소는 그 계산기들을 묶는 **허브 + 가이드 + 정책 페이지** 역할만 합니다.
 
-- 운영: 씨드랩 (seed labs) · 대표 박효순 · 사업자등록번호 482-17-03056 · 통신판매업신고 제 2026-화성동탄-4731 호 · 이메일 bbaco0623@gmail.com
+- 운영: 씨드랩 (seed labs) · 대표 박효순 · 사업자등록번호 482-17-03056 · 통신판매업신고 제 2026-화성동탄-4731 호 · 이메일 hello@seedworks.kr
 - 호스팅: GitHub Pages (main 브랜치 / 루트) + 커스텀 도메인 `seedworks.kr` (CNAME, Let's Encrypt, Enforce HTTPS)
 - 외부 의존: 없음 (CDN·폰트·라이브러리 0, JS는 문의 주소 표시용 소량)
 - 구 주소 `https://bbaco0623-netizen.github.io/...`는 `https://seedworks.kr/...`로 301 리다이렉트됩니다(Chrome 웹 스토어에 제출한 `/clova-exporter/privacy.html` 포함).
@@ -44,7 +44,7 @@
 
 - **공통 디자인** — `assets/style.css`의 `:root` 변수(색·그림자)를 고치면 모든 페이지에 반영됩니다.
 - **기준값(요율·금액)** — 숫자는 `index.html`의 “2026년, 숫자로 먼저 확인할 것” 표와 각 가이드 표에 들어 있습니다. 법령·고시가 바뀌면 **표 → 가이드 본문 → 계산기(`lotto-calc`)** 순서로 함께 고쳐야 숫자가 어긋나지 않습니다.
-- **문의 이메일** — `about.html`, `privacy.html`, `terms.html` 끝의 작은 `<script>` 안 `u = ['bbaco0623','gmail','com']` 배열만 바꾸면 됩니다(주소를 그대로 두지 않아 스팸 수집을 줄이는 방식).
+- **문의 이메일** — `about.html`, `privacy.html`, `terms.html` 끝의 작은 `<script>` 안 `u = ['hello','seedworks','kr']` 배열만 바꾸면 됩니다(주소를 그대로 두지 않아 스팸 수집을 줄이는 방식).
 - **새 가이드 추가** — `guides/` 안에 파일을 만들고, `guides/index.html` 목록과 `sitemap.xml`에 URL을 추가합니다.
 - **14호 Pro 결제 링크** — `index.html`의 `#clovanote-backup` 섹션과 `clova-exporter/index.html` 요금 카드의 `#polar-checkout`에 Polar 체크아웃 링크(`https://buy.polar.sh/polar_cl_d5VVSOmByLd0T6mYmBHUghUWXWMy1rSeaSaQ13mbjN0`, 상품 `Clova Exporter Pro` ₩4,900 단건 결제)가 연결되어 있습니다(2026-12-19, Polar Account Review 승인 완료). 링크를 바꾸려면 두 파일의 같은 `href`만 고치면 됩니다. 14호는 Chrome 웹 스토어에 공개되어 `index.html`의 `#clovanote-backup`과 `clova-exporter/index.html` 히어로에 설치 버튼(`https://chromewebstore.google.com/detail/jndhlceabpgjbildanhmcmjgbjjfgcen`)이 활성화되어 있습니다(2026-12-20, v1.0.1 Polar 연동 버전 검토 제출).
 - **18호 배송비 누수 진단** — 파일은 `shipping-audit/` 전체(진단 코어 `audit-core.js`, 화면 `app.js`, 샘플 `sample-data.js`, 로컬 SheetJS `vendor/xlsx.full.min.js`, 테스트 `tests/`). Polar 상품 `SmartStore Shipping Audit Pro`(₩29,000 · 1회 결제 · 라이선스 키 `SND-` · benefit id `82068f75-c030-4b12-a099-6727200b7a48`) · 체크아웃 `https://buy.polar.sh/polar_cl_lOYCEvkkBgZXqTrMGDjp2XPOr1BxAW5Dnc0pz0eMmch`. 메인 `#shipping-audit` 섹션·`shipping-audit/index.html`의 `#polar-checkout`·`app.js`의 `POLAR` 상수를 함께 맞춥니다. 테스트: `cd shipping-audit && python3 tests/run_tests.py`.
