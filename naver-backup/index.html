@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블로그·카페 백업 Pro (네이버용) — 내 글을 Markdown·ZIP으로 저장</title>
+<meta name="description" content="네이버 블로그·카페에서 내가 열 수 있는 글을 댓글·이미지와 함께 내 PC에 저장하는 크롬 확장. 글 5개 무료, ₩4,900 한 번 결제.">
+<link rel="canonical" href="https://seedworks.kr/naver-backup/">
+<style>
+:root{--ink:#132a2f;--muted:#43585c;--paper:#f6f4ee;--teal:#0f6b63;--orange:#b8430b;--lime:#d9f26b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Pretendard","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;gap:12px;padding:18px 0;font-weight:800}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1{font-size:clamp(40px,8.4vw,96px);line-height:1.08;letter-spacing:-.045em;margin:44px 0 22px;font-weight:900}
+h1 mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:620px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;border-radius:4px}
+.fine{font-size:14px;color:var(--muted)}
+.btn.off,.dark .btn.off{background:transparent;color:inherit;border:2px dashed currentColor;cursor:default}
+figure{margin:44px 0 0}
+figure img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-bottom:0}
+figcaption{background:var(--ink);color:#fff;font-size:14px;padding:10px 14px}
+h2{font-size:clamp(28px,4.4vw,46px);line-height:1.2;letter-spacing:-.03em;margin:0 0 18px}
+section{padding:76px 0 0}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.split>*{min-width:0}
+pre{margin:0;background:var(--ink);color:#e9f3f0;padding:22px;font:14px/1.7 Consolas,"D2Coding",monospace;white-space:pre-wrap}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #9aaba9}
+dt{font-weight:800}dd{margin:0}
+.dark{background:var(--ink);color:#fff;margin-top:84px;padding:70px 0}
+.dark .fine{color:#bcd0cd}
+.price{font-size:clamp(56px,11vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--lime);margin:0 0 8px}
+.dark .btn{background:var(--lime);color:var(--ink)}
+.path{font-size:clamp(19px,2.6vw,26px);font-weight:800;border-left:8px solid var(--orange);padding:4px 0 4px 18px}
+.popup{max-width:264px;width:100%;border:2px solid var(--ink);display:block}
+footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){.split{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span>블로그·카페 백업 Pro (네이버용)</span><a href="#price">가격</a></nav>
+  <main>
+    <h1>탈퇴하기 전에,<br><mark>내 글부터</mark> 챙기세요.</h1>
+    <p class="lead">네이버 블로그·카페에서 내가 열 수 있는 글을 본문, 댓글, 이미지까지 내 PC에 저장하는 크롬 확장입니다. ChatGPT·Claude·Obsidian에 바로 붙여넣을 Markdown으로도 뽑습니다.</p>
+    <p><a class="btn" href="#price">출시 준비 중 · 가격 보기</a></p>
+    <figure>
+      <img src="img/dashboard.png" alt="대시보드에서 블로그 글 목록을 모아 ZIP으로 백업한 화면. 열 수 없는 글 1개는 건너뛰었다는 기록이 남아 있다." width="1100" height="900">
+      <figcaption>실제 확장 화면입니다. 글 내용은 시험용 예시 데이터입니다. 열 수 없는 글은 건너뛰고 기록에 남깁니다.</figcaption>
+    </figure>
+
+    <section class="split">
+      <div>
+        <h2>복사해서<br>바로 붙여넣는 글</h2>
+        <p>광고 영역과 빈 줄을 걷어낸 본문에 제목·작성일·원문 주소를 YAML frontmatter로 붙입니다. 표, 인용, 코드, 링크, 이미지 주소가 남습니다.</p>
+      </div>
+      <pre aria-label="저장되는 Markdown 예시">---
+title: "겨울 제주, 3박 4일 동선 정리"
+author: "테스트이웃"
+date: "2026. 12. 24. 09:30"
+category: "여행"
+source: "https://blog.naver.com/tester/1"
+---
+
+# 겨울 제주, 3박 4일 동선 정리
+
+첫째 **문단** …
+
+## 댓글 2개
+
+- **댓글이** (2026.12.25. 10:00): 좋은 글이네요</pre>
+    </section>
+
+    <section>
+      <h2>저장하는 것과 안 하는 것</h2>
+      <dl>
+        <div><dt>한 글 저장</dt><dd>글 화면에서 확장 아이콘 → ‘현재 글 저장’. Markdown, TXT, HTML, JSON 중 고릅니다.</dd></div>
+        <div><dt>게시판 통째로</dt><dd>블로그나 카페 게시판 주소와 페이지 수를 넣으면 글을 하나씩 열어 ZIP 또는 CSV(엑셀 한글 지원)로 묶습니다. 일시정지·취소·다시 시도가 됩니다.</dd></div>
+        <div><dt>이미지</dt><dd>주소는 항상 남기고, 원하면 이미지 파일도 ZIP에 담습니다.</dd></div>
+        <div><dt>천천히 요청</dt><dd>페이지를 열 때마다 1.2~2.0초를 쉽니다. 글이 많으면 시간이 걸립니다.</dd></div>
+        <div><dt>안 하는 것</dt><dd>비공개·등업 제한·유료 글의 제한을 우회하지 않습니다. 내 로그인 상태에서 화면에 열리는 내용만 읽습니다. 동영상과 첨부파일은 저장하지 않습니다.</dd></div>
+        <div><dt>알아둘 점</dt><dd>네이버 화면 구조가 바뀌면 일부 항목이 빠질 수 있습니다. 댓글이 여러 묶음으로 나뉜 긴 글은 첫 묶음까지만 저장될 수 있습니다. 탈퇴 전에 저장한 파일을 꼭 열어 확인하세요.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<div class="dark" id="price">
+  <div class="wrap split">
+    <div>
+      <p class="price">₩4,900</p>
+      <h2>한 번 결제, 평생 이용권</h2>
+      <p>월 구독이 아닙니다. 글 5개까지는 결제 없이 저장해 보고 결정하세요. 같은 글을 다시 저장하는 것은 횟수에 넣지 않습니다.</p>
+      <!-- 스토어 승인 후: 아래 span 을 결제 링크(src/config.js 의 checkoutUrl) <a> 로 바꾸고 설치 링크 추가 -->
+      <p><span class="btn off" id="buy" aria-disabled="true">출시 준비 중</span></p>
+      <p class="fine">결제와 라이선스 키 발급은 Polar를 통해 이뤄집니다.</p>
+    </div>
+    <div>
+      <p>결제 후 받은 키는 여기에 입력합니다.</p>
+      <p class="path">확장 아이콘 → 대시보드 열기 → 프로모/라이선스 키 입력</p>
+      <img class="popup" src="img/popup.png" alt="확장 팝업. 현재 글 저장 버튼과 대시보드 열기 버튼." width="264" height="196">
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>글은 내 PC 밖으로 나가지 않습니다</h2>
+    <p>글·댓글·이미지의 추출과 파일 생성은 모두 브라우저 안에서 하며, 개발자 서버로 보내는 데이터는 없습니다. 페이지와 이미지는 네이버에서 직접 받아옵니다. 그 밖의 외부 호출은 하나입니다. 키를 ‘등록’할 때 라이선스 키와 상품 식별값을 Polar(api.polar.sh)에 보내 유효한지 확인합니다. 이때 글 내용은 보내지 않습니다. 인터넷이 끊겨 있으면 연결한 뒤 다시 등록하면 됩니다.</p>
+  </section>
+  <footer>씨드랩(Seed Labs)이 만든 확장이며 NAVER와 제휴하거나 NAVER의 승인을 받은 제품이 아닙니다. 다른 사람의 글은 저작권을 지켜 개인 보관 용도로만 사용하세요. · <a href="privacy.html">개인정보처리방침</a></footer>
+</div>
+</body>
+</html>
